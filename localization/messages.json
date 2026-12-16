@@ -1,0 +1,1118 @@
+{
+  "ISLAND_BAY": {
+    "en": "Seashell Bay",
+    "id": "Teluk Kerang"
+  },
+  "ISLAND_BAY_DESC": {
+    "en": "Coral roofs and dune grass shelter a quiet landing. Follow the lanterns to the post office.",
+    "id": "Atap koral dan rumput bukit pasir menaungi dermaga yang tenang. Ikuti lentera menuju kantor pos."
+  },
+  "ISLAND_BAY_VILLAGER": {
+    "en": "Pip the puffin",
+    "id": "Pip si burung puffin"
+  },
+  "MAIL_FIRST_POST": {
+    "en": "A letter for Pip",
+    "id": "Surat untuk Pip"
+  },
+  "MAIL_FIRST_POST_DESC": {
+    "en": "The harbor’s first letter is addressed to a puffin who waits by the beach.",
+    "id": "Surat pertama di pelabuhan ditujukan kepada seekor puffin yang menunggu di pantai."
+  },
+  "MAIL_FIRST_POST_STORY": {
+    "en": "Pip opens the envelope. Inside is a tide chart with a paw print where the lighthouse should be.",
+    "id": "Pip membuka amplop. Di dalamnya ada peta pasang surut dengan jejak kaki di lokasi mercusuar."
+  },
+  "FISH_DUNE_DARTER": {
+    "en": "Dune Darter",
+    "id": "Ikan Lincah Gumuk"
+  },
+  "FISH_DUNE_DARTER_DESC": {
+    "en": "Its sandy scales vanish above the shoals.",
+    "id": "Sisiknya menyatu dengan pasir di perairan dangkal."
+  },
+  "FISH_PEACHFIN": {
+    "en": "Peachfin",
+    "id": "Sirip Persik"
+  },
+  "FISH_PEACHFIN_DESC": {
+    "en": "A streak of peach flashes when it turns.",
+    "id": "Warna persik berkilat saat ikan ini berbelok."
+  },
+  "FISH_BUTTON_BREAM": {
+    "en": "Button Bream",
+    "id": "Ikan Kancing"
+  },
+  "FISH_BUTTON_BREAM_DESC": {
+    "en": "It leaves a neat circle of bubbles when startled.",
+    "id": "Ikan ini meninggalkan lingkaran gelembung saat terkejut."
+  },
+  "FISH_APRICOT_SKIPPER": {
+    "en": "Apricot Skipper",
+    "id": "Ikan Pelompat Aprikot"
+  },
+  "FISH_APRICOT_SKIPPER_DESC": {
+    "en": "It skips over the smallest waves at dawn.",
+    "id": "Ikan ini melompati ombak kecil saat fajar."
+  },
+  "FISH_LANTERN_SOLE": {
+    "en": "Lantern Sole",
+    "id": "Ikan Sebelah Lentera"
+  },
+  "FISH_LANTERN_SOLE_DESC": {
+    "en": "A faint gold rim catches the evening light.",
+    "id": "Tepi keemasan yang samar menangkap cahaya senja."
+  },
+  "FISH_CROWN_OF_SHELLS": {
+    "en": "Crown of Shells",
+    "id": "Mahkota Kerang"
+  },
+  "FISH_CROWN_OF_SHELLS_DESC": {
+    "en": "Its pearl-like scales inspired the bay’s old crest.",
+    "id": "Sisiknya yang mirip mutiara mengilhami lambang lama teluk."
+  },
+  "ISLAND_MIST": {
+    "en": "Misty Isle",
+    "id": "Pulau Kabut"
+  },
+  "ISLAND_MIST_DESC": {
+    "en": "Fog drifts between cedar trees. A bell answers your boat from somewhere in the mist.",
+    "id": "Kabut melayang di antara pohon aras. Sebuah lonceng menyambut perahumu dari balik kabut."
+  },
+  "ISLAND_MIST_VILLAGER": {
+    "en": "Juniper the hare",
+    "id": "Juniper si kelinci"
+  },
+  "MAIL_FOG_POST": {
+    "en": "The bell keeper’s chart",
+    "id": "Peta penjaga lonceng"
+  },
+  "MAIL_FOG_POST_DESC": {
+    "en": "Pip sends you to Juniper, who keeps the old fog bell.",
+    "id": "Pip mengirimmu kepada Juniper, penjaga lonceng kabut tua."
+  },
+  "MAIL_FOG_POST_STORY": {
+    "en": "Juniper matches the paw print to an old harbor stamp. The stamp points to a reef that glows after dark.",
+    "id": "Juniper mencocokkan jejak kaki dengan cap pelabuhan tua. Cap itu mengarah ke karang yang bersinar setelah gelap."
+  },
+  "FISH_FOG_MINNOW": {
+    "en": "Fog Minnow",
+    "id": "Ikan Kabut"
+  },
+  "FISH_FOG_MINNOW_DESC": {
+    "en": "It gathers beneath docks when the fog rolls in.",
+    "id": "Ikan ini berkumpul di bawah dermaga saat kabut turun."
+  },
+  "FISH_CEDAR_BLEAK": {
+    "en": "Cedar Bleak",
+    "id": "Ikan Aras"
+  },
+  "FISH_CEDAR_BLEAK_DESC": {
+    "en": "Its green stripe resembles a cedar needle.",
+    "id": "Garis hijaunya menyerupai daun aras."
+  },
+  "FISH_BELLFIN": {
+    "en": "Bellfin",
+    "id": "Sirip Lonceng"
+  },
+  "FISH_BELLFIN_DESC": {
+    "en": "Its fins open like the mouth of a bell.",
+    "id": "Siripnya terbuka seperti mulut lonceng."
+  },
+  "FISH_JUNIPER_LOACH": {
+    "en": "Juniper Loach",
+    "id": "Ikan Kecil Juniper"
+  },
+  "FISH_JUNIPER_LOACH_DESC": {
+    "en": "Rain brings it out from among the stones.",
+    "id": "Hujan memancingnya keluar dari sela bebatuan."
+  },
+  "FISH_VEIL_SALMON": {
+    "en": "Veil Salmon",
+    "id": "Salmon Tirai"
+  },
+  "FISH_VEIL_SALMON_DESC": {
+    "en": "A cloud-white stripe runs down its flank.",
+    "id": "Garis seputih awan membentang di sisinya."
+  },
+  "FISH_SILENT_STURGEON": {
+    "en": "Silent Sturgeon",
+    "id": "Sturgeon Senyap"
+  },
+  "FISH_SILENT_STURGEON_DESC": {
+    "en": "The fog bell rings while this giant feeds below.",
+    "id": "Lonceng kabut berdentang saat ikan raksasa ini makan di bawah."
+  },
+  "ISLAND_MOON": {
+    "en": "Moon Reef",
+    "id": "Karang Bulan"
+  },
+  "ISLAND_MOON_DESC": {
+    "en": "Violet corals and pale tide pools glow along the quiet shore.",
+    "id": "Karang ungu dan kolam pasang yang pucat berkilau di sepanjang pantai."
+  },
+  "ISLAND_MOON_VILLAGER": {
+    "en": "Neri the otter",
+    "id": "Neri si berang-berang"
+  },
+  "MAIL_REEF_POST": {
+    "en": "A parcel for the reef",
+    "id": "Paket untuk karang"
+  },
+  "MAIL_REEF_POST_DESC": {
+    "en": "Juniper packs a lens for Neri. Keep it safe on the crossing.",
+    "id": "Juniper membungkus lensa untuk Neri. Jaga baik-baik saat menyeberang."
+  },
+  "MAIL_REEF_POST_STORY": {
+    "en": "Through the lens, Neri reads a name etched into the reef: Miko. The handwriting reminds you of home.",
+    "id": "Lewat lensa itu, Neri membaca nama yang terukir di karang: Miko. Tulisan itu mengingatkanmu pada rumah."
+  },
+  "FISH_HALO_SPRAT": {
+    "en": "Halo Sprat",
+    "id": "Ikan Cincin Cahaya"
+  },
+  "FISH_HALO_SPRAT_DESC": {
+    "en": "A pale ring circles each of its eyes.",
+    "id": "Cincin pucat mengitari kedua matanya."
+  },
+  "FISH_CORAL_FLIT": {
+    "en": "Coral Flit",
+    "id": "Ikan Lincah Karang"
+  },
+  "FISH_CORAL_FLIT_DESC": {
+    "en": "It darts between corals in short violet bursts.",
+    "id": "Ikan ini melesat di sela karang dalam kilatan ungu."
+  },
+  "FISH_MOONBEAM_PERCH": {
+    "en": "Moonbeam Perch",
+    "id": "Ikan Sinar Bulan"
+  },
+  "FISH_MOONBEAM_PERCH_DESC": {
+    "en": "Its fins glitter under starlight.",
+    "id": "Siripnya berkilau di bawah cahaya bintang."
+  },
+  "FISH_OPAL_RAY": {
+    "en": "Opal Ray",
+    "id": "Pari Opal"
+  },
+  "FISH_OPAL_RAY_DESC": {
+    "en": "Its spotted wings look like polished opal.",
+    "id": "Sirip lebarnya berbintik seperti opal yang dipoles."
+  },
+  "FISH_ECLIPSE_EEL": {
+    "en": "Eclipse Eel",
+    "id": "Belut Gerhana"
+  },
+  "FISH_ECLIPSE_EEL_DESC": {
+    "en": "Its dark outline is edged with silver.",
+    "id": "Siluet gelapnya bertepi perak."
+  },
+  "FISH_SKY_MIRROR": {
+    "en": "Sky Mirror",
+    "id": "Cermin Langit"
+  },
+  "FISH_SKY_MIRROR_DESC": {
+    "en": "Its back reflects constellations on clear nights.",
+    "id": "Punggungnya memantulkan rasi bintang pada malam cerah."
+  },
+  "ISLAND_MAPLE": {
+    "en": "Maple Harbor",
+    "id": "Pelabuhan Mapel"
+  },
+  "ISLAND_MAPLE_DESC": {
+    "en": "A hillside of russet maples overlooks timber houses and a busy quay.",
+    "id": "Bukit penuh mapel kemerahan menghadap rumah-rumah kayu dan dermaga yang ramai."
+  },
+  "ISLAND_MAPLE_VILLAGER": {
+    "en": "Clover the fox",
+    "id": "Clover si rubah"
+  },
+  "MAIL_MAPLE_POST": {
+    "en": "The harbor ledger",
+    "id": "Buku catatan pelabuhan"
+  },
+  "MAIL_MAPLE_POST_DESC": {
+    "en": "Neri asks you to show the inscription to Clover, the harbor archivist.",
+    "id": "Neri memintamu menunjukkan tulisan itu kepada Clover, pengarsip pelabuhan."
+  },
+  "MAIL_MAPLE_POST_STORY": {
+    "en": "Clover finds a drawing of your boat in the ledger. A winter stamp marks the last delivery in its log.",
+    "id": "Clover menemukan gambar perahumu di buku catatan. Cap musim dingin menandai pengantaran terakhirnya."
+  },
+  "FISH_ACORN_CHUB": {
+    "en": "Acorn Chub",
+    "id": "Ikan Biji Ek"
+  },
+  "FISH_ACORN_CHUB_DESC": {
+    "en": "A round brown fish that noses through fallen leaves.",
+    "id": "Ikan cokelat bulat ini menyusuri dedaunan gugur."
+  },
+  "FISH_MAPLE_DACE": {
+    "en": "Maple Dace",
+    "id": "Ikan Mapel"
+  },
+  "FISH_MAPLE_DACE_DESC": {
+    "en": "Two red fins resemble little maple leaves.",
+    "id": "Dua sirip merahnya menyerupai daun mapel kecil."
+  },
+  "FISH_CIDER_TROUT": {
+    "en": "Cider Trout",
+    "id": "Trout Sari Apel"
+  },
+  "FISH_CIDER_TROUT_DESC": {
+    "en": "Amber speckles shine on its sides.",
+    "id": "Bintik kuning jingga bersinar di kedua sisinya."
+  },
+  "FISH_COPPER_CLIMBER": {
+    "en": "Copper Climber",
+    "id": "Ikan Pemanjat Tembaga"
+  },
+  "FISH_COPPER_CLIMBER_DESC": {
+    "en": "It rests where the harbor stream drops into the sea.",
+    "id": "Ikan ini beristirahat di muara aliran pelabuhan."
+  },
+  "FISH_HEARTH_CARP": {
+    "en": "Hearth Carp",
+    "id": "Karper Perapian"
+  },
+  "FISH_HEARTH_CARP_DESC": {
+    "en": "It glows ember-red in the shallows.",
+    "id": "Warnanya merah bara di perairan dangkal."
+  },
+  "FISH_CRIMSON_SAIL": {
+    "en": "Crimson Sail",
+    "id": "Layar Merah Tua"
+  },
+  "FISH_CRIMSON_SAIL_DESC": {
+    "en": "Its sweeping fin brushes the surface like a sail.",
+    "id": "Siripnya yang lebar menyentuh permukaan seperti layar."
+  },
+  "ISLAND_FROST": {
+    "en": "Frostwhisker Island",
+    "id": "Pulau Kumis Salju"
+  },
+  "ISLAND_FROST_DESC": {
+    "en": "Snow gathers around an icy cave where an old lantern still flickers.",
+    "id": "Salju menumpuk di sekitar gua es tempat sebuah lentera tua masih berkedip."
+  },
+  "ISLAND_FROST_VILLAGER": {
+    "en": "Tern the seal",
+    "id": "Tern si anjing laut"
+  },
+  "MAIL_WINTER_POST": {
+    "en": "The lantern letter",
+    "id": "Surat lentera"
+  },
+  "MAIL_WINTER_POST_DESC": {
+    "en": "Take the winter stamp to Tern, the keeper of the ice lantern.",
+    "id": "Bawa cap musim dingin kepada Tern, penjaga lentera es."
+  },
+  "MAIL_WINTER_POST_STORY": {
+    "en": "Tern hands you a letter addressed to ‘the next captain.’ Its last line reads, ‘Bring the light home, wherever you go.’",
+    "id": "Tern memberimu surat untuk ‘kapten berikutnya’. Baris terakhirnya berbunyi, ‘Bawalah cahaya pulang, ke mana pun kau pergi.’"
+  },
+  "FISH_SNOWCAP_SMELT": {
+    "en": "Snowcap Smelt",
+    "id": "Ikan Puncak Salju"
+  },
+  "FISH_SNOWCAP_SMELT_DESC": {
+    "en": "A white patch marks the top of its head.",
+    "id": "Bercak putih menandai puncak kepalanya."
+  },
+  "FISH_FROST_GOBY": {
+    "en": "Frost Goby",
+    "id": "Gobi Beku"
+  },
+  "FISH_FROST_GOBY_DESC": {
+    "en": "It wedges itself into little pockets under the ice.",
+    "id": "Ikan ini menyelip ke celah-celah kecil di bawah es."
+  },
+  "FISH_GLACIER_CHAR": {
+    "en": "Glacier Char",
+    "id": "Ikan Gletser"
+  },
+  "FISH_GLACIER_CHAR_DESC": {
+    "en": "Its blue freckles fade as the sun rises.",
+    "id": "Bintik birunya memudar saat matahari terbit."
+  },
+  "FISH_ICICLE_PIKE": {
+    "en": "Icicle Pike",
+    "id": "Ikan Tombak Es"
+  },
+  "FISH_ICICLE_PIKE_DESC": {
+    "en": "Its long body glints like hanging ice.",
+    "id": "Tubuh panjangnya berkilau seperti es yang menggantung."
+  },
+  "FISH_AURORA_HADDOCK": {
+    "en": "Aurora Haddock",
+    "id": "Ikan Aurora"
+  },
+  "FISH_AURORA_HADDOCK_DESC": {
+    "en": "Green and lilac ripple across its scales.",
+    "id": "Biru kehijauan dan ungu beriak di sepanjang sisiknya."
+  },
+  "FISH_THE_WINTER_KEEPER": {
+    "en": "The Winter Keeper",
+    "id": "Penjaga Musim Dingin"
+  },
+  "FISH_THE_WINTER_KEEPER_DESC": {
+    "en": "Tern says the cave lantern was modeled after its crest.",
+    "id": "Tern bilang lentera gua dibuat menyerupai jambul ikan ini."
+  },
+  "ITEM_SHELL": {
+    "en": "Fan shell",
+    "id": "Kerang kipas"
+  },
+  "ITEM_SHELL_DESC": {
+    "en": "A warm pink shell gathered among the dunes.",
+    "id": "Kerang merah muda dari sela bukit pasir."
+  },
+  "ITEM_WOOD": {
+    "en": "Cedar driftwood",
+    "id": "Kayu aras apung"
+  },
+  "ITEM_WOOD_DESC": {
+    "en": "Salt-smoothed wood from the fog bank.",
+    "id": "Kayu dari tepian kabut yang dihaluskan air asin."
+  },
+  "ITEM_GLASS": {
+    "en": "Moon sea glass",
+    "id": "Kaca laut bulan"
+  },
+  "ITEM_GLASS_DESC": {
+    "en": "Sea glass with a pale violet edge.",
+    "id": "Kaca laut dengan tepi ungu pucat."
+  },
+  "ITEM_FABRIC": {
+    "en": "Spare sailcloth",
+    "id": "Kain layar cadangan"
+  },
+  "ITEM_FABRIC_DESC": {
+    "en": "Cloth salvaged near the timber quay.",
+    "id": "Kain yang ditemukan dekat dermaga kayu."
+  },
+  "ITEM_CRYSTAL": {
+    "en": "Iceflower crystal",
+    "id": "Kristal bunga es"
+  },
+  "ITEM_CRYSTAL_DESC": {
+    "en": "A crystal that grows at the mouth of the cave.",
+    "id": "Kristal yang tumbuh di mulut gua."
+  },
+  "ROD_0": {
+    "en": "Driftwood Rod",
+    "id": "Joran Kayu Apung"
+  },
+  "ROD_0_DESC": {
+    "en": "Miko’s first rod, with a bobber shaped like a peach.",
+    "id": "Joran pertama Miko dengan pelampung berbentuk persik."
+  },
+  "ROD_1": {
+    "en": "Reedwater Rod",
+    "id": "Joran Gelagah"
+  },
+  "ROD_1_DESC": {
+    "en": "A flexible rod with faster catches and a bigger creel.",
+    "id": "Joran lentur yang menangkap lebih cepat, dengan keranjang lebih besar."
+  },
+  "ROD_2": {
+    "en": "Tidekeeper Rod",
+    "id": "Joran Penjaga Pasang"
+  },
+  "ROD_2_DESC": {
+    "en": "A steady reel for long casts and sturdier lines.",
+    "id": "Penggulung stabil untuk lemparan jauh dan senar lebih kuat."
+  },
+  "ROD_3": {
+    "en": "Starline Rod",
+    "id": "Joran Senar Bintang"
+  },
+  "ROD_3_DESC": {
+    "en": "A smooth reel and the roomiest creel on the water.",
+    "id": "Penggulung mulus dengan keranjang ikan terbesar di lautan."
+  },
+  "GAME_TITLE": {
+    "en": "Miko’s Mailboat",
+    "id": "Kapal Pos Miko"
+  },
+  "BRAND_SHORT": {
+    "en": "Miko",
+    "id": "Miko"
+  },
+  "FRIENDSHIP_STAT": {
+    "en": "Friendship %s · %s XP",
+    "id": "Persahabatan %s · %s XP"
+  },
+  "TAGLINE": {
+    "en": "Little paws, big adventures.",
+    "id": "Kaki mungil, petualangan besar."
+  },
+  "DESKTOP": {
+    "en": "Desktop",
+    "id": "Desktop"
+  },
+  "SETTINGS": {
+    "en": "Settings",
+    "id": "Pengaturan"
+  },
+  "TIP_DESKTOP": {
+    "en": "Open the desktop companion (F12)",
+    "id": "Buka teman desktop (F12)"
+  },
+  "GO_ASHORE": {
+    "en": "Go ashore",
+    "id": "Turun ke darat"
+  },
+  "EXPLORE_AGAIN": {
+    "en": "Explore shore",
+    "id": "Jelajahi pantai"
+  },
+  "BOARD": {
+    "en": "Post office",
+    "id": "Kantor pos"
+  },
+  "BOARD_AVAILABLE": {
+    "en": "Check for new letters",
+    "id": "Lihat surat baru"
+  },
+  "BOARD_DONE": {
+    "en": "The route is complete",
+    "id": "Rute sudah selesai"
+  },
+  "OPEN_MAIL": {
+    "en": "Open mail",
+    "id": "Buka surat"
+  },
+  "INVENTORY": {
+    "en": "Inventory",
+    "id": "Inventaris"
+  },
+  "FISHING": {
+    "en": "Fishing",
+    "id": "Memancing"
+  },
+  "MAP": {
+    "en": "Map",
+    "id": "Peta"
+  },
+  "MAIL": {
+    "en": "Mail",
+    "id": "Surat"
+  },
+  "SHOP": {
+    "en": "Shop",
+    "id": "Toko"
+  },
+  "BOOK": {
+    "en": "Collection",
+    "id": "Koleksi"
+  },
+  "TIP_INVENTORY": {
+    "en": "View your catch and supplies (I)",
+    "id": "Lihat hasil tangkapan dan persediaan (I)"
+  },
+  "TIP_FISHING": {
+    "en": "Cast a line (F)",
+    "id": "Lempar senar (F)"
+  },
+  "TIP_MAP": {
+    "en": "Explore the islands (M)",
+    "id": "Jelajahi pulau-pulau (M)"
+  },
+  "TIP_MAIL": {
+    "en": "Check delivery requests (J)",
+    "id": "Periksa permintaan pengantaran (J)"
+  },
+  "TIP_SHOP": {
+    "en": "Upgrade your fishing rod",
+    "id": "Tingkatkan joranmu"
+  },
+  "TIP_BOOK": {
+    "en": "Read your collection book (B)",
+    "id": "Baca buku koleksimu (B)"
+  },
+  "STEER_HINT": {
+    "en": "← →  Steer     ·     Space  Fish",
+    "id": "← →  Kemudi     ·     Spasi  Pancing"
+  },
+  "TENSION": {
+    "en": "Tension",
+    "id": "Tegangan"
+  },
+  "REEL": {
+    "en": "Catch",
+    "id": "Tangkapan"
+  },
+  "DRAG_WINDOW": {
+    "en": "Move boat",
+    "id": "Geser kapal"
+  },
+  "ACTIONS": {
+    "en": "Actions",
+    "id": "Aksi"
+  },
+  "RESTORE": {
+    "en": "Full game",
+    "id": "Gim utama"
+  },
+  "CAST_SMALL": {
+    "en": "Cast",
+    "id": "Lempar"
+  },
+  "SMALL_READY": {
+    "en": "Cast",
+    "id": "Lempar"
+  },
+  "SMALL_WAITING": {
+    "en": "Cancel cast",
+    "id": "Batal"
+  },
+  "SMALL_BITE": {
+    "en": "Hook!",
+    "id": "Kaitkan!"
+  },
+  "SMALL_REELING": {
+    "en": "Hold to reel",
+    "id": "Tahan"
+  },
+  "WEATHER_CALM": {
+    "en": "Calm",
+    "id": "Tenang"
+  },
+  "WEATHER_RAIN": {
+    "en": "Rain",
+    "id": "Hujan"
+  },
+  "WEATHER_FOG": {
+    "en": "Light fog",
+    "id": "Kabut tipis"
+  },
+  "AT_SEA": {
+    "en": "Out on the tide",
+    "id": "Di tengah lautan"
+  },
+  "VOYAGE_ETA": {
+    "en": "Sailing to %s · %s s",
+    "id": "Berlayar ke %s · %s dtk"
+  },
+  "AUTO_ON": {
+    "en": "Auto fish on",
+    "id": "Pancing oto. aktif"
+  },
+  "AUTO_OFF": {
+    "en": "Auto fish off",
+    "id": "Pancing oto. mati"
+  },
+  "SAIL_ON": {
+    "en": "Auto-sail on",
+    "id": "Layar oto. aktif"
+  },
+  "SAIL_OFF": {
+    "en": "Set sail",
+    "id": "Berlayar"
+  },
+  "TIP_COMPACT_SAIL": {
+    "en": "Sail to the next unlocked island, or toggle offline sailing during a voyage.",
+    "id": "Berlayar ke pulau berikutnya yang terbuka, atau atur pelayaran luring saat di perjalanan."
+  },
+  "JOURNAL_KICKER": {
+    "en": "Captain’s journal",
+    "id": "Jurnal kapten"
+  },
+  "CLOSE_PANEL": {
+    "en": "Close panel (Esc)",
+    "id": "Tutup panel (Esc)"
+  },
+  "CREDITS": {
+    "en": "Engine licenses",
+    "id": "Lisensi mesin gim"
+  },
+  "THIRD_PARTY_NOTICES": {
+    "en": "Third-party notices",
+    "id": "Pemberitahuan pihak ketiga"
+  },
+  "CAST_READY": {
+    "en": "Cast line · Space",
+    "id": "Lempar senar · Spasi"
+  },
+  "CAST_WAITING": {
+    "en": "Recast · Space",
+    "id": "Lempar ulang · Spasi"
+  },
+  "CAST_BITE": {
+    "en": "Hook fish · Space",
+    "id": "Kaitkan ikan · Spasi"
+  },
+  "CAST_REELING": {
+    "en": "Hold to reel · Space",
+    "id": "Tahan untuk gulung · Spasi"
+  },
+  "CAST_HINT_READY": {
+    "en": "Cast your line from the boat.",
+    "id": "Lempar senarmu dari kapal."
+  },
+  "CAST_HINT_WAITING": {
+    "en": "Watch the float and wait for a bite.",
+    "id": "Perhatikan pelampung dan tunggu ikan menggigit."
+  },
+  "CAST_HINT_BITE": {
+    "en": "A bite! Press Space or click now.",
+    "id": "Ikan menggigit! Tekan Spasi atau klik sekarang."
+  },
+  "CAST_HINT_REELING": {
+    "en": "Hold to reel. Release when tension rises.",
+    "id": "Tahan untuk menggulung. Lepas saat tegangan naik."
+  },
+  "INVENTORY_SPACE": {
+    "en": "Storage · %s / %s",
+    "id": "Penyimpanan · %s / %s"
+  },
+  "INVENTORY_EMPTY": {
+    "en": "The creel is empty. Catch fish or look for resources on shore.",
+    "id": "Keranjang masih kosong. Tangkap ikan atau cari bahan di pantai."
+  },
+  "START_FISHING": {
+    "en": "Go fishing",
+    "id": "Pergi memancing"
+  },
+  "SELL_ONE": {
+    "en": "Sell one · %s coins",
+    "id": "Jual satu · %s koin"
+  },
+  "SELL_STACK": {
+    "en": "Sell all · %s coins",
+    "id": "Jual semua · %s koin"
+  },
+  "SELL_TITLE": {
+    "en": "Sell this stack?",
+    "id": "Jual semua barang ini?"
+  },
+  "SELL_CONFIRM": {
+    "en": "Sell %s × %s for %s coins?",
+    "id": "Jual %s × %s seharga %s koin?"
+  },
+  "ROD_STATS": {
+    "en": "Auto catch every %s s · %s storage slots",
+    "id": "Tangkapan otomatis tiap %s dtk · %s ruang simpan"
+  },
+  "FISHING_STEPS": {
+    "en": "Cast with Space or the button beside the boat. Hook when the float dips, then hold and release to keep tension in the middle. Steer into deeper water on the left for better odds of rare fish.",
+    "id": "Lempar dengan Spasi atau tombol di sebelah kapal. Kaitkan saat pelampung tenggelam, lalu tahan dan lepas agar tegangan tetap di tengah. Kemudikan ke laut dalam di kiri agar peluang ikan langka meningkat."
+  },
+  "AUTO_FISH": {
+    "en": "Automatic fishing",
+    "id": "Memancing otomatis"
+  },
+  "AUTO_HELP": {
+    "en": "Miko fishes at anchor while you work or while the game is closed. A full creel pauses new catches.",
+    "id": "Miko memancing saat berlabuh, baik saat kamu bekerja maupun saat gim ditutup. Tangkapan berhenti saat keranjang penuh."
+  },
+  "MAP_UNDERWAY": {
+    "en": "Voyage in progress",
+    "id": "Sedang berlayar"
+  },
+  "MAP_SAIL": {
+    "en": "Set sail · %s s",
+    "id": "Berlayar · %s dtk"
+  },
+  "MAP_MAIL_REQUIREMENT": {
+    "en": "Complete “%s” to open this route.",
+    "id": "Selesaikan “%s” untuk membuka rute ini."
+  },
+  "MAP_ROD_REQUIREMENT": {
+    "en": "Required rod: %s",
+    "id": "Joran yang diperlukan: %s"
+  },
+  "MAP_PERMIT": {
+    "en": "Buy chart · %s coins",
+    "id": "Beli peta · %s koin"
+  },
+  "MAP_PERMIT_TITLE": {
+    "en": "Buy this sailing chart?",
+    "id": "Beli peta pelayaran ini?"
+  },
+  "MAP_PERMIT_BODY": {
+    "en": "Unlock %s for %s coins?",
+    "id": "Buka %s seharga %s koin?"
+  },
+  "AUTO_SAIL": {
+    "en": "Finish voyages while closed",
+    "id": "Selesaikan pelayaran saat gim ditutup"
+  },
+  "AUTO_SAIL_HELP": {
+    "en": "Voyages continue while minimized. Enable this setting to finish an active voyage while the game is closed.",
+    "id": "Pelayaran berlanjut saat gim diminimalkan. Aktifkan pengaturan ini untuk menyelesaikan pelayaran saat gim ditutup."
+  },
+  "MAIL_ACTIVE": {
+    "en": "In your mailbag",
+    "id": "Di dalam tas posmu"
+  },
+  "MAIL_RECIPIENT": {
+    "en": "For %s · %s",
+    "id": "Untuk %s · %s"
+  },
+  "MAIL_DELIVER": {
+    "en": "Deliver mail",
+    "id": "Antar surat"
+  },
+  "MAIL_REWARD": {
+    "en": "Delivery reward · %s coins",
+    "id": "Hadiah pengantaran · %s koin"
+  },
+  "MAIL_ACCEPT": {
+    "en": "Accept delivery",
+    "id": "Terima pengantaran"
+  },
+  "MAIL_ARCHIVE": {
+    "en": "Delivered letters",
+    "id": "Surat yang telah diantar"
+  },
+  "MAIL_NO_OPEN": {
+    "en": "Your next letter is waiting on a new route. Check the map.",
+    "id": "Surat berikutnya menunggu di rute baru. Periksa peta."
+  },
+  "MAIL_DONE_ALL": {
+    "en": "Every letter on this route has reached its recipient.",
+    "id": "Semua surat di rute ini telah sampai ke penerima."
+  },
+  "SHOP_BALANCE": {
+    "en": "Purse · %s coins",
+    "id": "Dompet · %s koin"
+  },
+  "SHOP_EQUIPPED": {
+    "en": "Equipped",
+    "id": "Dipakai"
+  },
+  "SHOP_OWNED": {
+    "en": "Previously purchased",
+    "id": "Sudah dibeli"
+  },
+  "ROD_BUY": {
+    "en": "Upgrade · %s coins",
+    "id": "Tingkatkan · %s koin"
+  },
+  "ROD_LOCKED": {
+    "en": "Requires the previous rod upgrade.",
+    "id": "Memerlukan peningkatan joran sebelumnya."
+  },
+  "ROD_BUY_TITLE": {
+    "en": "Upgrade the fishing rod?",
+    "id": "Tingkatkan joran?"
+  },
+  "ROD_BUY_BODY": {
+    "en": "Buy the %s for %s coins?",
+    "id": "Beli %s seharga %s koin?"
+  },
+  "BOOK_PROGRESS": {
+    "en": "%s / %s fish · %s / %s postcards",
+    "id": "%s / %s ikan · %s / %s kartu pos"
+  },
+  "BOOK_POSTCARDS": {
+    "en": "Postcards",
+    "id": "Kartu pos"
+  },
+  "BOOK_NO_POSTCARDS": {
+    "en": "Go ashore to add your first postcard.",
+    "id": "Turun ke darat untuk menambah kartu pos pertama."
+  },
+  "BOOK_FISH": {
+    "en": "Fish encyclopedia",
+    "id": "Ensiklopedia ikan"
+  },
+  "BOOK_NO_FISH": {
+    "en": "Catch a fish to start the encyclopedia.",
+    "id": "Tangkap ikan untuk memulai ensiklopedia."
+  },
+  "BOOK_RECORD": {
+    "en": "%s · %s caught · Best %.2f kg",
+    "id": "%s · %s ditangkap · Terberat %.2f kg"
+  },
+  "BOOK_HABITAT": {
+    "en": "%s · %s · %s",
+    "id": "%s · %s · %s"
+  },
+  "COMMON": {
+    "en": "Common",
+    "id": "Umum"
+  },
+  "UNCOMMON": {
+    "en": "Uncommon",
+    "id": "Tidak umum"
+  },
+  "RARE": {
+    "en": "Rare",
+    "id": "Langka"
+  },
+  "EPIC": {
+    "en": "Epic",
+    "id": "Epik"
+  },
+  "LEGENDARY": {
+    "en": "Legendary",
+    "id": "Legendaris"
+  },
+  "PREF_DAY": {
+    "en": "Day",
+    "id": "Siang"
+  },
+  "PREF_NIGHT": {
+    "en": "Night",
+    "id": "Malam"
+  },
+  "LANGUAGE": {
+    "en": "Language",
+    "id": "Bahasa"
+  },
+  "GAME_CLOCK": {
+    "en": "Clock",
+    "id": "Jam"
+  },
+  "CLOCK_GAME": {
+    "en": "In-game time",
+    "id": "Waktu dalam gim"
+  },
+  "CLOCK_LOCAL": {
+    "en": "Local time",
+    "id": "Waktu setempat"
+  },
+  "FRAME_RATE": {
+    "en": "Frame rate",
+    "id": "Laju bingkai"
+  },
+  "FPS_60": {
+    "en": "60 FPS",
+    "id": "60 FPS"
+  },
+  "FPS_30": {
+    "en": "30 FPS",
+    "id": "30 FPS"
+  },
+  "FULLSCREEN": {
+    "en": "Fullscreen (F11)",
+    "id": "Layar penuh (F11)"
+  },
+  "AUDIO": {
+    "en": "Audio",
+    "id": "Audio"
+  },
+  "VOLUME_MASTER": {
+    "en": "Master volume",
+    "id": "Volume utama"
+  },
+  "VOLUME_MUSIC": {
+    "en": "Music",
+    "id": "Musik"
+  },
+  "VOLUME_AMBIENT": {
+    "en": "Ocean and weather",
+    "id": "Laut dan cuaca"
+  },
+  "VOLUME_EFFECTS": {
+    "en": "Sound effects",
+    "id": "Efek suara"
+  },
+  "COMPANION_SETTINGS": {
+    "en": "Desktop companion",
+    "id": "Teman desktop"
+  },
+  "ALWAYS_ON_TOP": {
+    "en": "Keep companion on top",
+    "id": "Tampilkan teman desktop di atas"
+  },
+  "SILENT_COMPANION": {
+    "en": "Mute companion",
+    "id": "Bisukan teman desktop"
+  },
+  "CLICK_THROUGH": {
+    "en": "Click through transparent edges",
+    "id": "Klik menembus tepi transparan"
+  },
+  "OPACITY": {
+    "en": "Boat opacity",
+    "id": "Opasitas kapal"
+  },
+  "WINDOW_SIZE": {
+    "en": "Companion size",
+    "id": "Ukuran teman desktop"
+  },
+  "COMPANION_HELP": {
+    "en": "Drag the companion by “Move boat.” Use “Full game,” click the tray icon, or press Esc or F12 while the boat has focus to return.",
+    "id": "Geser teman desktop lewat “Geser kapal”. Pilih “Gim utama”, klik ikon di baki sistem, atau tekan Esc atau F12 saat kapal aktif."
+  },
+  "TRAY_RESTORE": {
+    "en": "Miko’s Mailboat · Restore full game",
+    "id": "Kapal Pos Miko · Kembali ke gim utama"
+  },
+  "SAVE": {
+    "en": "Save",
+    "id": "Simpan"
+  },
+  "SAVE_NOW": {
+    "en": "Save voyage",
+    "id": "Simpan pelayaran"
+  },
+  "OFFLINE_TITLE": {
+    "en": "Welcome back, captain",
+    "id": "Selamat datang kembali, kapten"
+  },
+  "OFFLINE_BODY": {
+    "en": "While you were away\nFish stored: %s\nVoyages completed: %s",
+    "id": "Saat kamu pergi\nIkan yang disimpan: %s\nPelayaran yang selesai: %s"
+  },
+  "CONFIRM_OK": {
+    "en": "Continue",
+    "id": "Lanjutkan"
+  },
+  "CONFIRM_YES": {
+    "en": "Confirm",
+    "id": "Konfirmasi"
+  },
+  "CONFIRM_CANCEL": {
+    "en": "Cancel",
+    "id": "Batal"
+  },
+  "NOTICE_AUTO_FISH": {
+    "en": "Miko stored %s fish.",
+    "id": "Miko menyimpan %s ikan."
+  },
+  "NOTICE_ARRIVED": {
+    "en": "Arrived at %s.",
+    "id": "Tiba di %s."
+  },
+  "NOTICE_ROD": {
+    "en": "Equipped the %s.",
+    "id": "%s sudah dipasang."
+  },
+  "NOTICE_SOLD": {
+    "en": "Sold %s × %s for %s coins.",
+    "id": "Menjual %s × %s seharga %s koin."
+  },
+  "NOTICE_UNLOCK": {
+    "en": "Chart added for %s.",
+    "id": "Peta %s sudah ditambahkan."
+  },
+  "NOTICE_SAIL": {
+    "en": "Sailing to %s.",
+    "id": "Berlayar menuju %s."
+  },
+  "NOTICE_POSTCARD": {
+    "en": "Collected a %s postcard and %s coins.",
+    "id": "Mendapat kartu pos %s dan %s koin."
+  },
+  "NOTICE_FORAGE": {
+    "en": "Found %s on the shore.",
+    "id": "Menemukan %s di pantai."
+  },
+  "NOTICE_MAIL_ACCEPT": {
+    "en": "Letter tucked into your mailbag.",
+    "id": "Surat dimasukkan ke tas posmu."
+  },
+  "NOTICE_DELIVERY": {
+    "en": "Delivered! You earned %s coins.",
+    "id": "Terkirim! Kamu mendapat %s koin."
+  },
+  "NOTICE_PET": {
+    "en": "Miko purrs. Friendship +1.",
+    "id": "Miko mendengkur. Persahabatan +1."
+  },
+  "NOTICE_RECAST": {
+    "en": "You brought the line back in.",
+    "id": "Kamu menarik kembali senar."
+  },
+  "NOTICE_ESCAPE": {
+    "en": "The fish slipped away.",
+    "id": "Ikan berhasil kabur."
+  },
+  "NOTICE_LINE": {
+    "en": "The line snapped. Try releasing sooner.",
+    "id": "Senar putus. Coba lepas lebih cepat."
+  },
+  "NOTICE_CATCH": {
+    "en": "Caught a %s!",
+    "id": "Berhasil menangkap %s!"
+  },
+  "NOTICE_OPAQUE": {
+    "en": "Transparency is unavailable. Use Full game to return.",
+    "id": "Transparansi tidak tersedia. Pilih Layar penuh untuk kembali."
+  },
+  "NOTICE_SAVE": {
+    "en": "Voyage saved.",
+    "id": "Pelayaran tersimpan."
+  },
+  "ERROR_SAVE": {
+    "en": "Could not write the save. Your previous save is safe.",
+    "id": "Gagal menyimpan. Simpanan sebelumnya tetap aman."
+  },
+  "ERROR_SAVE_TITLE": {
+    "en": "Save failed",
+    "id": "Gagal menyimpan"
+  },
+  "ERROR_SAVE_QUIT": {
+    "en": "Close the game without saving the latest progress?",
+    "id": "Tutup gim tanpa menyimpan kemajuan terbaru?"
+  },
+  "ERROR_ROD_ORDER": {
+    "en": "Choose the next available rod upgrade.",
+    "id": "Pilih peningkatan joran berikutnya yang tersedia."
+  },
+  "ERROR_INVENTORY": {
+    "en": "That quantity is unavailable.",
+    "id": "Jumlah tersebut tidak tersedia."
+  },
+  "ERROR_ISLAND": {
+    "en": "That island is unavailable.",
+    "id": "Pulau itu tidak tersedia."
+  },
+  "ERROR_ISLAND_MAIL": {
+    "en": "Finish the required delivery to open this route.",
+    "id": "Selesaikan pengantaran yang diperlukan untuk membuka rute ini."
+  },
+  "ERROR_ISLAND_ROD": {
+    "en": "Upgrade your rod to chart this route.",
+    "id": "Tingkatkan joran untuk memetakan rute ini."
+  },
+  "ERROR_ROUTE": {
+    "en": "You cannot sail this route right now.",
+    "id": "Kamu belum bisa berlayar di rute ini."
+  },
+  "ERROR_HERE": {
+    "en": "Your boat is already here.",
+    "id": "Kapalmu sudah ada di sini."
+  },
+  "ERROR_CAST_ACTIVE": {
+    "en": "Bring in the line before sailing.",
+    "id": "Tarik senar sebelum berlayar."
+  },
+  "ERROR_AT_SEA": {
+    "en": "Wait until you reach shore.",
+    "id": "Tunggu sampai kamu tiba di pantai."
+  },
+  "ERROR_FORAGE": {
+    "en": "Give the shore a little time to wash up more supplies.",
+    "id": "Tunggu sebentar hingga ombak membawa barang baru."
+  },
+  "ERROR_MAIL_ACCEPT": {
+    "en": "This delivery cannot be accepted right now.",
+    "id": "Pengantaran ini belum bisa diterima."
+  },
+  "ERROR_MAIL_DELIVER": {
+    "en": "Go ashore on the recipient’s island to deliver.",
+    "id": "Turun di pulau penerima untuk mengantar surat."
+  },
+  "ERROR_PET": {
+    "en": "Miko is still enjoying the last pet.",
+    "id": "Miko masih menikmati elusan sebelumnya."
+  },
+  "ERROR_FULL": {
+    "en": "Your creel is full. Sell something first.",
+    "id": "Keranjangmu penuh. Jual sesuatu dahulu."
+  },
+  "ERROR_COINS": {
+    "en": "You do not have enough coins.",
+    "id": "Koinmu belum cukup."
+  },
+  "ERROR_NO_ROUTE": {
+    "en": "Unlock another island on the map to set sail.",
+    "id": "Buka pulau lain di peta agar bisa berlayar."
+  }
+}
