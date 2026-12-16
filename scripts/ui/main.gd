@@ -48,6 +48,7 @@ var _locale: String = ""
 var _frame_mode: int = -1
 var _fallback: bool = false
 var _headless_test: bool = false
+var _closing: bool = false
 
 
 func _ready() -> void:
@@ -587,12 +588,22 @@ func _set_fullscreen(active: bool) -> void:
 
 
 func _close() -> void:
+	if _closing:
+		return
 	_remember_position()
 	if not Game.save_now():
 		_notify("ERROR_SAVE", [])
 		if not companion:
-			confirm("ERROR_SAVE_TITLE", tr("ERROR_SAVE_QUIT"), func(): get_tree().quit())
+			confirm("ERROR_SAVE_TITLE", tr("ERROR_SAVE_QUIT"), _quit)
 		return
+	_quit()
+
+
+func _quit() -> void:
+	if _closing:
+		return
+	_closing = true
+	await Sound.finish()
 	get_tree().quit()
 
 

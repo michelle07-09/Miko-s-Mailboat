@@ -30,6 +30,7 @@ func run() -> void:
 	_migration_and_recovery()
 	if native:
 		await _windows(main)
+	await Sound.finish()
 	main.queue_free()
 	await get_tree().process_frame
 	var directory := DirAccess.open(scratch)

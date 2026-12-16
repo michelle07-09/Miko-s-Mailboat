@@ -8,6 +8,7 @@ const TRACKS: Dictionary = {
 var players: Dictionary = {}
 var companion: bool = false
 var _weather: String = ""
+var _closing: bool = false
 
 
 func _ready() -> void:
@@ -30,14 +31,14 @@ func _ready() -> void:
 
 
 func play_effect(key: String) -> void:
-	if not players.has(key) or (companion and Game.state["settings"]["silent"]):
+	if _closing or not players.has(key) or (companion and Game.state["settings"]["silent"]):
 		return
 	var player: AudioStreamPlayer = players[key]
 	player.play()
 
 
 func refresh() -> void:
-	if players.is_empty():
+	if _closing or players.is_empty():
 		return
 	var preferences: Dictionary = Game.state["settings"]
 	var silent := companion and bool(preferences["silent"])
@@ -60,3 +61,24 @@ func refresh() -> void:
 				player.stop()
 		elif not playing and player.playing:
 			player.stop()
+
+
+func finish() -> void:
+	_stop_streams()
+	if not players.is_empty():
+		# Let the native mixer retire the stopped playbacks before Godot exits.
+		await get_tree().create_timer(0.12, true, false, true).timeout
+
+
+func _exit_tree() -> void:
+	_stop_streams()
+
+
+func _stop_streams() -> void:
+	if _closing:
+		return
+	_closing = true
+	for player: AudioStreamPlayer in players.values():
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null
