@@ -1,6 +1,8 @@
 extends Control
 
 const Ink = preload("res://scripts/world/ink.gd")
+const BoatRules = preload("res://scripts/core/boat_rules.gd")
+const DecorArt = preload("res://scripts/world/decor_art.gd")
 const Miko = preload("res://scripts/world/miko.gd")
 const CREAM := Color("#fff2d7")
 
@@ -167,7 +169,9 @@ func _paint_companion(sky: String) -> void:
 
 
 func _paint_boat(origin: Vector2, frame_scale: Vector2, zoom: float) -> void:
-	draw_set_transform(origin * frame_scale, 0.0, frame_scale * zoom)
+	var stretch := 1.0 + Game.boat_upgrade_value("hull") * 0.11
+	var boat_scale := frame_scale * zoom * Vector2(stretch, 1.0)
+	draw_set_transform(origin * frame_scale, 0.0, boat_scale)
 	Ink.ellipse(self, Vector2(3, 64), Vector2(198, 22), Color("#3b7386", 0.15))
 	Ink.ellipse(self, Vector2(7, 62), Vector2(157, 10), Color(CREAM, 0.25))
 	for line in range(4):
@@ -175,10 +179,14 @@ func _paint_boat(origin: Vector2, frame_scale: Vector2, zoom: float) -> void:
 		draw_arc(Vector2(wake, 37 + line * 3), 145 + line * 16, 0.12, 0.37, 18, Color(CREAM, 0.46 - line * 0.075), 2, true)
 		draw_arc(Vector2(wake, 37 + line * 3), 145 + line * 16, 2.75, 3.0, 18, Color(CREAM, 0.38 - line * 0.06), 2, true)
 	Ink.shape(self, Vector2.ZERO, [Vector2(-146, 6), Vector2(129, 2), Vector2(162, -15), Vector2(153, 18), Vector2(129, 52), Vector2(90, 63), Vector2(-91, 60), Vector2(-121, 45)], Color("#ad7358"), Ink.DARK, 5.0)
-	Ink.shape(self, Vector2.ZERO, [Vector2(-138, 16), Vector2(150, 12), Vector2(133, 37), Vector2(105, 43), Vector2(-103, 43), Vector2(-127, 32)], Color("#498391"))
+	Ink.shape(self, Vector2.ZERO, [Vector2(-138, 16), Vector2(150, 12), Vector2(133, 37), Vector2(105, 43), Vector2(-103, 43), Vector2(-127, 32)], _finish_color("paint", Color("#498391")))
 	Ink.stroke(self, Vector2.ZERO, [Vector2(-132, 17), Vector2(128, 15), Vector2(150, 5)], CREAM, 4.0)
 	Ink.stroke(self, Vector2.ZERO, [Vector2(-112, 48), Vector2(98, 53), Vector2(126, 42)], Color("#7d594f"), 2.2)
-	Ink.shape(self, Vector2.ZERO, [Vector2(-152, 3), Vector2(-95, -11), Vector2(123, -10), Vector2(159, -16), Vector2(150, -5), Vector2(122, 7), Vector2(-131, 11)], Color("#e5b184"), Ink.DARK, 3.4)
+	var decking := _finish_color("floor", Color("#e5b184"))
+	Ink.shape(self, Vector2.ZERO, [Vector2(-152, 3), Vector2(-95, -11), Vector2(123, -10), Vector2(159, -16), Vector2(150, -5), Vector2(122, 7), Vector2(-131, 11)], decking, Ink.DARK, 3.4)
+	if Game.state["boat"]["finishes"].has("floor"):
+		for x in range(-104, 128, 18):
+			draw_line(Vector2(x, 7), Vector2(x + 13, -7), decking.darkened(0.22), 1.1, true)
 	Ink.box(self, Rect2(-123, -35, 55, 38), Color("#ba855e"), 5, Ink.DARK, 3)
 	Ink.box(self, Rect2(-126, -37, 61, 13), Color("#e0aa75"), 4, Ink.DARK, 3)
 	Ink.box(self, Rect2(-101, -25, 24, 15), CREAM, 2)
@@ -186,7 +194,7 @@ func _paint_boat(origin: Vector2, frame_scale: Vector2, zoom: float) -> void:
 	draw_line(Vector2(-102, -34), Vector2(-102, -140), Ink.DARK, 4.0, true)
 	draw_circle(Vector2(-102, -141), 5, Color("#d8a064"), true, -1.0, true)
 	var flutter := sin(animation * 4.0) * 6.0
-	Ink.shape(self, Vector2(-103, -133), [Vector2(0, 0), Vector2(34, 3 + flutter), Vector2(50, -2 + flutter), Vector2(42, 11), Vector2(51, 21 + flutter), Vector2(28, 24 + flutter), Vector2(0, 21)], Color("#e49b83"), Ink.DARK, 2)
+	Ink.shape(self, Vector2(-103, -133), [Vector2(0, 0), Vector2(34, 3 + flutter), Vector2(50, -2 + flutter), Vector2(42, 11), Vector2(51, 21 + flutter), Vector2(28, 24 + flutter), Vector2(0, 21)], _finish_color("flag", Color("#e49b83")), Ink.DARK, 2)
 	Ink.ellipse(self, Vector2(-80, -122), Vector2(5, 4), CREAM)
 	Ink.box(self, Rect2(105, -39, 22, 31), Ink.DARK, 5)
 	Ink.box(self, Rect2(109, -35, 14, 22), Color("#edb56e"), 3)
@@ -198,6 +206,14 @@ func _paint_boat(origin: Vector2, frame_scale: Vector2, zoom: float) -> void:
 	for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
 		var direction := Vector2.from_angle(angle)
 		draw_line(Vector2(-45, 20) + direction * 8.0, Vector2(-45, 20) + direction * 15.0, CREAM, 4.0, true)
+	if Game.state["boat"]["finishes"].has("window"):
+		for x in [48, 81]:
+			var center := Vector2(x, 23)
+			Ink.ellipse(self, center, Vector2(12, 11), Ink.DARK)
+			Ink.ellipse(self, center, Vector2(10, 9), Color("#cf9d60"))
+			Ink.ellipse(self, center, Vector2(7, 6), _finish_color("window", Color("#91c9cd")))
+			draw_line(center - Vector2(1, 4), center - Vector2(4, 1), CREAM, 1.4, true)
+	_draw_furniture(origin * frame_scale, boat_scale)
 	var activity := mood if animation < mood_until else ""
 	if activity.is_empty():
 		if Game.fishing_stage != "ready" or bool(Game.state["auto_fish"]):
@@ -209,16 +225,37 @@ func _paint_boat(origin: Vector2, frame_scale: Vector2, zoom: float) -> void:
 		_click_offset = move_toward(_click_offset, sin(animation * 4.0) * 23.0, 2.0)
 	else:
 		_click_offset = move_toward(_click_offset, 0, 1.0)
-	var cat := Vector2(23 + _click_offset, -45)
+	var cat := Vector2((23 + _click_offset) * stretch, -45)
 	draw_set_transform((origin + cat * zoom) * frame_scale, 0.0, frame_scale * zoom * 0.97)
 	Miko.paint(self, animation, activity)
 	_cat_rect = Rect2((origin + (cat - Vector2(52, 68)) * zoom) * frame_scale, Vector2(105, 112) * frame_scale * zoom)
-	draw_set_transform(origin * frame_scale, 0.0, frame_scale * zoom)
+	draw_set_transform(origin * frame_scale, 0.0, boat_scale)
 	if Game.fishing_stage != "ready" or bool(Game.state["auto_fish"]):
 		var bob := Vector2(174 + sin(animation * 1.8) * 8, 61 + sin(animation * (9.0 if Game.fishing_stage == "bite" else 2.1)) * 4)
 		Ink.stroke(self, Vector2.ZERO, [Vector2(66, -52), Vector2(125, -53), Vector2(157, -22), bob], Color("#f7ecd2", 0.68), 1.65)
 		Ink.ellipse(self, bob, Vector2(6, 5), Color("#e69a78"))
 		draw_arc(bob, 10 + fposmod(animation * 7, 9), 0.18, PI - 0.18, 16, Color(CREAM, 0.54), 1.5, true)
+
+
+func _finish_color(slot: String, fallback: Color) -> Color:
+	var id: String = Game.state["boat"]["finishes"].get(slot, "")
+	return fallback if id.is_empty() else Color("#" + str(Game.decoration(id)["color"]))
+
+
+func _draw_furniture(origin: Vector2, boat_scale: Vector2) -> void:
+	var layout: Dictionary = Game.state["boat"]["layout"]
+	var step := 206.0 / Game.deck_size().x
+	for row in range(Game.deck_size().y):
+		for id: String in layout:
+			var placement: Dictionary = layout[id]
+			if int(placement["y"]) != row:
+				continue
+			var item := Game.decoration(id)
+			var turn := int(placement["rotation"])
+			var area := BoatRules.bounds(item, placement)
+			var center := Vector2(-96 + (area.position.x + area.size.x * 0.5) * step, -10 + (row + area.size.y - 1) * 12)
+			draw_set_transform(origin + center * boat_scale, 0.0, boat_scale * Vector2(0.59 if turn % 2 else 0.83, 0.85))
+			DecorArt.paint(self, Vector2.ZERO, item)
 
 
 func _island(id: String, origin: Vector2, night: bool) -> void:

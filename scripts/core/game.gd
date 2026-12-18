@@ -6,6 +6,7 @@ signal cast_changed(stage: String)
 signal catch_made(species: String)
 
 const SaveStore = preload("res://scripts/core/save_store.gd")
+const BoatRules = preload("res://scripts/core/boat_rules.gd")
 const OFFLINE_LIMIT: int = 8 * 60 * 60
 const AUTOSAVE_SECONDS: int = 12
 
@@ -43,6 +44,7 @@ func defaults(now: int) -> Dictionary:
 		"inventory": {}, "records": {}, "rod": 0, "friendship": 0,
 		"island": "bay", "unlocked": ["bay"], "visited": [], "postcards": [],
 		"voyage": {}, "mail": {}, "delivered": [], "relationships": {},
+		"boat": BoatRules.empty_boat(), "villagers": {}, "quests": {},
 		"auto_fish": false, "auto_sail": false, "fish_time": 0.0,
 		"boat_position": 0.0,
 		"offline_report": {}, "last_pet": 0, "last_forage": {},
@@ -62,7 +64,7 @@ func open_game(folder: String, now: int) -> void:
 	var loaded := store.load_latest()
 	for key: String in state:
 		if loaded.has(key) and typeof(loaded[key]) == typeof(state[key]):
-			if key == "settings":
+			if key in ["settings", "boat"]:
 				state[key].merge(loaded[key], true)
 			else:
 				state[key] = loaded[key]
@@ -137,7 +139,7 @@ func advance(now: int, offline: bool = false) -> Dictionary:
 		return results
 	if not offline and fishing_stage != "ready":
 		return results
-	var interval := float(rod()["interval"])
+	var interval := auto_fish_interval()
 	var fish_time := float(state["fish_time"]) + elapsed
 	var attempts := int(fish_time / interval)
 	state["fish_time"] = fmod(fish_time, interval)
@@ -162,7 +164,115 @@ func rod() -> Dictionary:
 
 
 func capacity() -> int:
-	return int(rod()["storage"])
+	return int(rod()["storage"]) + boat_upgrade_value("hold")
+
+
+func auto_fish_interval() -> float:
+	return float(rod()["interval"]) * (100 - boat_upgrade_value("rig")) / 100.0
+
+
+func travel_seconds(id: String) -> int:
+	return maxi(1, ceili(float(catalogue["islands"][id]["travel"]) * (100 - boat_upgrade_value("sail")) / 100.0))
+
+
+func chart_price(id: String) -> int:
+	return roundi(float(catalogue["islands"][id]["price"]) * (100 - boat_upgrade_value("chart")) / 100.0)
+
+
+func deck_size() -> Vector2i:
+	var boat: Dictionary = catalogue["boat"]
+	return Vector2i(int(boat["columns"]) + boat_upgrade_value("hull"), int(boat["rows"]))
+
+
+func boat_upgrade_level(id: String) -> int:
+	return int(state["boat"]["upgrades"].get(id, 0))
+
+
+func boat_upgrade_value(id: String) -> int:
+	var level := boat_upgrade_level(id)
+	if level == 0:
+		return 0
+	return int(catalogue["boat"]["upgrades"][id]["levels"][level - 1]["value"])
+
+
+func buy_boat_upgrade(id: String, level: int) -> bool:
+	var upgrades: Dictionary = catalogue["boat"]["upgrades"]
+	if not upgrades.has(id) or level != boat_upgrade_level(id) + 1 or level > upgrades[id]["levels"].size():
+		return _reject("ERROR_BOAT_UPGRADE")
+	var offer: Dictionary = upgrades[id]["levels"][level - 1]
+	if int(state["rod"]) < int(offer["rod"]):
+		return _reject("ERROR_ISLAND_ROD")
+	if not _take_coins(int(offer["price"])):
+		return false
+	state["boat"]["upgrades"][id] = level
+	if id == "rig":
+		state["fish_time"] = 0.0
+	announce("NOTICE_BOAT_UPGRADE", [tr(upgrades[id]["name"]), level])
+	_commit()
+	return true
+
+
+func decoration(id: String) -> Dictionary:
+	return catalogue["boat"]["decor"].get(id, {})
+
+
+func owns_decoration(id: String) -> bool:
+	return id in state["boat"]["owned"]
+
+
+func buy_decoration(id: String) -> bool:
+	var item_data := decoration(id)
+	if item_data.is_empty() or int(item_data["price"]) < 0 or owns_decoration(id):
+		return _reject("ERROR_DECOR_PURCHASE")
+	var unlock: String = item_data["unlock"]
+	if not unlock.is_empty() and unlock not in state["unlocked"]:
+		return _reject("ERROR_ISLAND")
+	if not _take_coins(int(item_data["price"])):
+		return false
+	state["boat"]["owned"].append(id)
+	announce("NOTICE_DECOR_PURCHASE", [tr(item_data["name"])])
+	_commit()
+	return true
+
+
+func can_place_decoration(id: String, cell: Vector2i, rotation: int) -> bool:
+	var item_data := decoration(id)
+	if item_data.is_empty() or not owns_decoration(id) or item_data["slot"] != "" or rotation not in range(4):
+		return false
+	return BoatRules.fits(deck_size(), catalogue["boat"]["decor"], state["boat"]["layout"], id, cell, rotation)
+
+
+func place_decoration(id: String, cell: Vector2i, rotation: int) -> bool:
+	if not can_place_decoration(id, cell, rotation):
+		return _reject("ERROR_DECOR_PLACEMENT")
+	state["boat"]["layout"][id] = {"x": cell.x, "y": cell.y, "rotation": rotation}
+	_commit()
+	return true
+
+
+func equip_decoration(id: String) -> bool:
+	var item_data := decoration(id)
+	if item_data.is_empty() or not owns_decoration(id) or item_data["slot"] == "":
+		return _reject("ERROR_DECOR_OWNERSHIP")
+	state["boat"]["finishes"][item_data["slot"]] = id
+	_commit()
+	return true
+
+
+func stow_decoration(id: String) -> bool:
+	if not owns_decoration(id):
+		return _reject("ERROR_DECOR_OWNERSHIP")
+	var slot: String = decoration(id)["slot"]
+	var boat: Dictionary = state["boat"]
+	if slot.is_empty():
+		if not boat["layout"].erase(id):
+			return false
+	elif boat["finishes"].get(slot, "") == id:
+		boat["finishes"].erase(slot)
+	else:
+		return false
+	_commit()
+	return true
 
 
 func inventory_count() -> int:
@@ -187,13 +297,8 @@ func buy_rod(level: int) -> bool:
 
 func sell(item_id: String, quantity: int) -> bool:
 	var entry := item(item_id)
-	var held := int(state["inventory"].get(item_id, 0))
-	if entry.is_empty() or quantity <= 0 or held < quantity:
+	if entry.is_empty() or not _consume_item(item_id, quantity):
 		return _reject("ERROR_INVENTORY")
-	if held == quantity:
-		state["inventory"].erase(item_id)
-	else:
-		state["inventory"][item_id] = held - quantity
 	var price := quantity * int(entry["price"])
 	_gain_coins(price)
 	announce("NOTICE_SOLD", [quantity, tr(entry["name"]), price])
@@ -217,7 +322,7 @@ func unlock_island(id: String) -> bool:
 		return _reject("ERROR_ISLAND_MAIL")
 	if int(state["rod"]) < int(destination["level"]):
 		return _reject("ERROR_ISLAND_ROD")
-	if not _take_coins(int(destination["price"])):
+	if not _take_coins(chart_price(id)):
 		return false
 	state["unlocked"].append(id)
 	announce("NOTICE_UNLOCK", [tr(destination["name"])])
@@ -233,7 +338,7 @@ func start_voyage(id: String) -> bool:
 	if fishing_stage != "ready":
 		return _reject("ERROR_CAST_ACTIVE")
 	advance(timestamp())
-	var seconds := int(catalogue["islands"][id]["travel"])
+	var seconds := travel_seconds(id)
 	state["voyage"] = {"target": id, "remaining": seconds, "total": seconds}
 	announce("NOTICE_SAIL", [tr(catalogue["islands"][id]["name"])])
 	_commit()
@@ -274,6 +379,8 @@ func accept_mail(id: String) -> bool:
 		return _reject("ERROR_ISLAND")
 	if not str(request["requires"]).is_empty() and not request["requires"] in state["delivered"]:
 		return _reject("ERROR_ISLAND_MAIL")
+	if mail_used() >= mail_capacity():
+		return _reject("ERROR_MAIL_CAPACITY")
 	state["mail"] = {"id": id}
 	announce("NOTICE_MAIL_ACCEPT")
 	_commit()
@@ -301,6 +408,176 @@ func deliver_mail() -> bool:
 	announce("NOTICE_DELIVERY", [reward])
 	_commit()
 	return true
+
+
+func mail_capacity() -> int:
+	return 1 + boat_upgrade_value("satchel")
+
+
+func mail_used() -> int:
+	var count := 0 if state["mail"].is_empty() else 1
+	for id: String in state["quests"]:
+		if quest_status(id) == "active" and quest(id)["kind"] == "parcel":
+			count += 1
+	return count
+
+
+func at_villager(id: String) -> bool:
+	return state["island"] == id and id in state["visited"] and state["voyage"].is_empty()
+
+
+func resident(id: String) -> Dictionary:
+	return catalogue["residents"].get(id, {})
+
+
+func trust(id: String) -> int:
+	return int(state["relationships"].get(id, 0))
+
+
+func talk_to_villager() -> bool:
+	var id: String = state["island"]
+	if not at_villager(id):
+		return _reject("ERROR_VILLAGER_SHORE")
+	var person := resident(id)
+	var notes: Dictionary = state["villagers"].get(id, {})
+	var seen: Array = notes.get("seen", [])
+	var line := "daily" if weather(timestamp()) == "calm" else "weather"
+	if "meet" not in seen:
+		line = "meet"
+		state["relationships"][id] = trust(id) + 1
+	elif person["mail"] in state["delivered"] and "after_mail" not in seen:
+		line = "after_mail"
+	elif trust(id) >= int(person["trust"]) and "trusted" not in seen:
+		line = "trusted"
+	if line not in seen:
+		seen.append(line)
+	notes["seen"] = seen
+	notes["last_line"] = line
+	state["villagers"][id] = notes
+	_commit()
+	return true
+
+
+func gift_ready(id: String, now: int) -> bool:
+	var notes: Dictionary = state["villagers"].get(id, {})
+	return "meet" in notes.get("seen", []) and now >= int(notes.get("gift_at", 0)) + int(catalogue["gift_interval"])
+
+
+func give_villager_gift() -> bool:
+	var id: String = state["island"]
+	if not at_villager(id):
+		return _reject("ERROR_VILLAGER_SHORE")
+	var now := timestamp()
+	if not gift_ready(id, now):
+		return _reject("ERROR_VILLAGER_GIFT")
+	var gift: String = resident(id)["gift"]
+	if not _consume_item(gift, 1):
+		return _reject("ERROR_INVENTORY")
+	state["villagers"][id]["gift_at"] = now
+	state["villagers"][id]["last_line"] = "thanks"
+	state["relationships"][id] = trust(id) + 1
+	_commit()
+	return true
+
+
+func quest(id: String) -> Dictionary:
+	return catalogue["quests"].get(id, {})
+
+
+func quest_status(id: String) -> String:
+	return state["quests"].get(id, {}).get("status", "")
+
+
+func quest_discovered(id: String) -> bool:
+	var entry := quest(id)
+	if entry.is_empty():
+		return false
+	var giver: String = entry["giver"]
+	var notes: Dictionary = state["villagers"].get(giver, {})
+	return "meet" in notes.get("seen", []) and (entry["requires"].is_empty() or entry["requires"] in state["delivered"])
+
+
+func quest_offer_error(id: String) -> String:
+	var entry := quest(id)
+	if not quest_discovered(id) or not quest_status(id).is_empty() or not at_villager(entry["giver"]):
+		return "ERROR_QUEST_OFFER"
+	if entry["kind"] == "parcel":
+		if entry["target"] not in state["unlocked"]:
+			return "ERROR_QUEST_ROUTE"
+		if mail_used() >= mail_capacity():
+			return "ERROR_MAIL_CAPACITY"
+	return ""
+
+
+func accept_quest(id: String) -> bool:
+	var message := quest_offer_error(id)
+	if not message.is_empty():
+		return _reject(message)
+	var entry := quest(id)
+	var starting_count := _habitat_catches(entry["target"]) if entry["kind"] == "catch" else 0
+	state["quests"][id] = {"status": "active", "starting_count": starting_count}
+	announce("NOTICE_QUEST_ACCEPT", [tr(entry["title"])])
+	_commit()
+	return true
+
+
+func quest_progress(id: String) -> int:
+	var entry := quest(id)
+	var status := quest_status(id)
+	if entry.is_empty() or status.is_empty():
+		return 0
+	var needed := int(entry["quantity"])
+	if status == "done":
+		return needed
+	match entry["kind"]:
+		"gather":
+			return mini(needed, int(state["inventory"].get(entry["target"], 0)))
+		"catch":
+			var baseline := int(state["quests"][id]["starting_count"])
+			return clampi(_habitat_catches(entry["target"]) - baseline, 0, needed)
+		"parcel":
+			return 1 if at_villager(entry["target"]) else 0
+	return 0
+
+
+func quest_destination(id: String) -> String:
+	var entry := quest(id)
+	return entry["target"] if entry["kind"] == "parcel" else entry["giver"]
+
+
+func turn_in_quest(id: String) -> bool:
+	if quest_status(id) != "active":
+		return _reject("ERROR_QUEST_TURN_IN")
+	var entry := quest(id)
+	var destination := quest_destination(id)
+	if not at_villager(destination) or quest_progress(id) < int(entry["quantity"]):
+		return _reject("ERROR_QUEST_TURN_IN")
+	if entry["kind"] == "gather" and not _consume_item(entry["target"], int(entry["quantity"])):
+		return _reject("ERROR_INVENTORY")
+	state["quests"][id]["status"] = "done"
+	_gain_coins(int(entry["coins"]))
+	state["relationships"][destination] = trust(destination) + int(entry["trust"])
+	var reward: String = entry["decoration"]
+	if not reward.is_empty() and not owns_decoration(reward):
+		state["boat"]["owned"].append(reward)
+	announce("NOTICE_QUEST_DONE", [tr(entry["title"]), int(entry["coins"])])
+	_commit()
+	return true
+
+
+func abandon_quest(id: String) -> bool:
+	if quest_status(id) != "active":
+		return false
+	state["quests"].erase(id)
+	_commit()
+	return true
+
+
+func _habitat_catches(id: String) -> int:
+	var count: int = 0
+	for species: String in catalogue["islands"][id]["fish"]:
+		count += int(state["records"].get(species, {}).get("count", 0))
+	return count
 
 
 func pet() -> bool:
@@ -479,6 +756,17 @@ func _take_coins(price: int) -> bool:
 	if price < 0 or int(state["coins"]) < price:
 		return _reject("ERROR_COINS")
 	state["coins"] = int(state["coins"]) - price
+	return true
+
+
+func _consume_item(id: String, quantity: int) -> bool:
+	var held := int(state["inventory"].get(id, 0))
+	if quantity <= 0 or quantity > held:
+		return false
+	if held == quantity:
+		state["inventory"].erase(id)
+	else:
+		state["inventory"][id] = held - quantity
 	return true
 
 

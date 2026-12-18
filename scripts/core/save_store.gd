@@ -1,6 +1,7 @@
 extends RefCounted
 
-const VERSION: int = 2
+const BoatRules = preload("res://scripts/core/boat_rules.gd")
+const VERSION: int = 3
 
 var folder: String
 var generation: int = 0
@@ -91,5 +92,9 @@ static func migrate(snapshot: Dictionary) -> Dictionary:
 	if int(snapshot.get("version", 0)) == 1:
 		snapshot["fish_time"] = float(snapshot.get("auto_seconds", 0))
 		snapshot.erase("auto_seconds")
+	if int(snapshot.get("version", 0)) < 3:
+		snapshot["boat"] = BoatRules.empty_boat()
+		snapshot["villagers"] = {}
+		snapshot["quests"] = {}
 	snapshot["version"] = VERSION
 	return snapshot

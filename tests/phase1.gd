@@ -2,6 +2,7 @@ extends Node
 
 const SaveStore = preload("res://scripts/core/save_store.gd")
 const MainScene = preload("res://scenes/main/main.tscn")
+const PhaseTwoChecks = preload("res://tests/phase2_checks.gd")
 
 var checks: int = 0
 var failures: int = 0
@@ -28,6 +29,8 @@ func run() -> void:
 	_offline()
 	_language_and_data(main)
 	_migration_and_recovery()
+	var phase_two := PhaseTwoChecks.new()
+	await phase_two.run(self, main, scratch)
 	if native:
 		await _windows(main)
 	await Sound.finish()
@@ -37,7 +40,7 @@ func run() -> void:
 	if directory != null:
 		_clean(directory)
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(scratch))
-	print("Miko's Mailboat phase-one suite: %s checks, %s failures (%s)." % [checks, failures, DisplayServer.get_name()])
+	print("Miko's Mailboat gameplay suite: %s checks, %s failures (%s)." % [checks, failures, DisplayServer.get_name()])
 	get_tree().quit(0 if failures == 0 else 1)
 
 
@@ -205,15 +208,30 @@ func _migration_and_recovery() -> void:
 	damaged.close()
 	_check(int(store.load_latest()["coins"]) == 100, "corrupt latest save recovers the previous valid snapshot")
 	var migrated := SaveStore.migrate({"version": 1, "auto_seconds": 19.5})
-	_check(migrated["version"] == 2 and migrated["fish_time"] == 19.5 and not migrated.has("auto_seconds"), "version-one automation progress migrates")
+	_check(migrated["version"] == SaveStore.VERSION and migrated["fish_time"] == 19.5 and not migrated.has("auto_seconds"), "version-one automation progress migrates")
 
 
 func _windows(main: Control) -> void:
-	Game.open_game(scratch.path_join("windows"), now)
 	var window := get_window()
+	window.size = Vector2i(1280, 720)
+	Game.open_game(scratch.path_join("phase2-boat"), now)
+	main._open("workshop")
+	main.toast.hide()
+	await get_tree().create_timer(0.22).timeout
+	await RenderingServer.frame_post_draw
+	_capture("phase2-workshop.png")
+	var workshop: Control = main.journal.content.get_child(0)
+	_check(workshop.deck.visible and workshop.deck.size.x > 300.0, "expanded workshop deck renders at Windows gameplay size")
+	Game.open_game(scratch.path_join("phase2-quests"), now)
+	main._open("villager")
+	main.toast.hide()
+	await get_tree().create_timer(0.22).timeout
+	await RenderingServer.frame_post_draw
+	_capture("phase2-villager.png")
+	_check(_find_button(main.journal.content, Game.tr("VILLAGER_TALK")) != null, "resident dialogue controls render in the native game")
+	Game.open_game(scratch.path_join("phase2-boat"), now)
 	main._open("")
 	main.toast.hide()
-	window.size = Vector2i(1280, 720)
 	await get_tree().create_timer(1.0).timeout
 	var full := await _sample(2.0)
 	await get_tree().process_frame

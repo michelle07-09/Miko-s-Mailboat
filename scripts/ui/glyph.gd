@@ -15,6 +15,8 @@ func _draw() -> void:
 	var s := minf(size.x, size.y) / 28.0
 	draw_set_transform(size * 0.5, 0.0, Vector2(s, s))
 	match kind:
+		"resident":
+			_resident()
 		"fish":
 			_fish()
 		"bag":
@@ -77,6 +79,30 @@ func _draw() -> void:
 			draw_arc(Vector2(0, -7), 2.5, 0, TAU, 14, pigment, 1.6, true)
 			_line([Vector2(0, -4), Vector2(0, 9)])
 			_line([Vector2(-4, -1), Vector2(4, -1)])
+
+
+func _resident() -> void:
+	var island: String = detail.get("island", "bay")
+	var coats := {"bay": "#647d83", "mist": "#bfa78d", "moon": "#a8826b", "maple": "#c98260", "frost": "#a2b9bb"}
+	var coat := Color(coats[island])
+	draw_circle(Vector2.ZERO, 12.5, Color("#eadaba"), true, -1, true)
+	match island:
+		"mist":
+			Ink.ellipse(self, Vector2(-4, -8), Vector2(2.7, 5.3), coat)
+			Ink.ellipse(self, Vector2(4, -8), Vector2(2.7, 5.3), coat)
+		"moon":
+			draw_circle(Vector2(-7, -5), 4.0, coat, true, -1, true)
+			draw_circle(Vector2(7, -5), 4.0, coat, true, -1, true)
+		"maple":
+			Ink.shape(self, Vector2.ZERO, [Vector2(-10, 3), Vector2(-10, -11), Vector2(0, -4), Vector2(10, -11), Vector2(10, 3), Vector2(0, 9)], coat)
+	Ink.ellipse(self, Vector2(0, 1), Vector2(9.4, 8.2), coat)
+	Ink.ellipse(self, Vector2(0, 4), Vector2(6.5, 4.5), Ink.CREAM)
+	draw_circle(Vector2(-3.8, -0.6), 1.05, pigment, true, -1, true)
+	draw_circle(Vector2(3.8, -0.6), 1.05, pigment, true, -1, true)
+	if island == "bay":
+		Ink.shape(self, Vector2(0, 2), [Vector2(-4, 0), Vector2(4, 0), Vector2(0, 4)], Color("#e3ac66"))
+	else:
+		draw_circle(Vector2(0, 3), 1.5, pigment, true, -1, true)
 
 
 func _fish() -> void:

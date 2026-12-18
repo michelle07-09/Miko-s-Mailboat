@@ -1,6 +1,8 @@
 extends Panel
 
 const Style = preload("res://scripts/ui/theme.gd")
+const Workshop = preload("res://scripts/ui/workshop.gd")
+const ShoreJournal = preload("res://scripts/ui/shore_journal.gd")
 
 signal closed
 
@@ -10,12 +12,14 @@ var heading: Label
 var kicker: Label
 var scroll: ScrollContainer
 var content: VBoxContainer
+var shore: ShoreJournal
 var _fingerprint: int = 0
 var _show: String = ""
 
 
 func setup(shell: Control) -> void:
 	ui = shell
+	shore = ShoreJournal.new(self)
 	custom_minimum_size = Vector2(453, 500)
 	add_theme_stylebox_override("panel", Style.paper(Color("#fbf1da"), Color("#a6b79f"), 22, 1, true))
 	kicker = ui._label(self, Rect2(23, 12, 324, 21), "JOURNAL_KICKER", 13, false, Style.MUTED)
@@ -54,17 +58,19 @@ func refresh(force: bool = false) -> void:
 	var shape: Array = []
 	match section:
 		"inventory":
-			shape = [state["inventory"], state["rod"]]
+			shape = [state["inventory"], state["rod"], Game.capacity()]
 		"map":
-			shape = [state["island"], state["unlocked"], state["visited"], state["voyage"].get("target"), state["rod"], state["delivered"]]
+			shape = [state["island"], state["unlocked"], state["visited"], state["voyage"].get("target"), state["rod"], state["delivered"], state["boat"]["upgrades"]]
 		"book":
 			shape = [state["postcards"], state["records"]]
 		"shop":
 			shape = [state["coins"], state["rod"]]
 		"mail":
-			shape = [state["island"], state["mail"], state["delivered"], state["visited"], state["unlocked"], state["voyage"].get("target")]
+			shape = [state["island"], state["mail"], state["delivered"], state["visited"], state["unlocked"], state["voyage"].get("target"), Game.mail_used(), Game.mail_capacity()]
 		"fishing":
-			shape = [state["auto_fish"], state["rod"]]
+			shape = [state["auto_fish"], state["rod"], Game.auto_fish_interval(), Game.capacity()]
+		"quests", "villager":
+			shape = [state["island"], state["voyage"].get("target"), state["visited"], state["unlocked"], state["delivered"], state["villagers"], state["relationships"], state["quests"], state["inventory"], state["records"], Game.mail_used(), Game.mail_capacity(), Game.gift_ready(state["island"], Game.timestamp())]
 	var fingerprint := hash(shape)
 	if not force and fingerprint == _fingerprint and section == _show:
 		return
@@ -92,6 +98,14 @@ func refresh(force: bool = false) -> void:
 			_settings()
 		"credits":
 			_credits()
+		"workshop":
+			var workshop := Workshop.new()
+			content.add_child(workshop)
+			workshop.setup(self)
+		"quests":
+			shore.log()
+		"villager":
+			shore.villager()
 	scroll.set_deferred("scroll_vertical", offset)
 
 
@@ -125,7 +139,7 @@ func _sell_stack(id: String, quantity: int) -> void:
 func _fishing() -> void:
 	var rod := Game.rod()
 	_subtitle(content, tr(rod["name"]))
-	_paragraph(content, tr("ROD_STATS") % [int(rod["interval"]), int(rod["storage"])], Style.MUTED)
+	_paragraph(content, tr("ROD_STATS") % [ceili(Game.auto_fish_interval()), Game.capacity()], Style.MUTED)
 	_paragraph(content, tr("FISHING_STEPS"))
 	_check(content, "AUTO_FISH", bool(Game.state["auto_fish"]), func(active: bool): Game.set_automation("auto_fish", active))
 	_paragraph(content, tr("AUTO_HELP"), Style.MUTED)
@@ -149,7 +163,7 @@ func _map() -> void:
 			_button(block, tr("EXPLORE_AGAIN" if id in state["visited"] else "GO_ASHORE"), ui._explore, true)
 		elif id in state["unlocked"]:
 			if sailing.is_empty():
-				_button(block, tr("MAP_SAIL") % int(place["travel"]), _sail.bind(id))
+				_button(block, tr("MAP_SAIL") % Game.travel_seconds(id), _sail.bind(id))
 		else:
 			var delivery := Game.catalogue["mail"][place["requires"]] as Dictionary
 			if place["requires"] not in state["delivered"]:
@@ -158,14 +172,14 @@ func _map() -> void:
 				var rod_data := Game.catalogue["rods"][int(place["level"])] as Dictionary
 				_paragraph(block, tr("MAP_ROD_REQUIREMENT") % tr(rod_data["name"]))
 			else:
-				_button(block, tr("MAP_PERMIT") % int(place["price"]), _permit.bind(id))
+				_button(block, tr("MAP_PERMIT") % Game.chart_price(id), _permit.bind(id))
 	_check(content, "AUTO_SAIL", bool(Game.state["auto_sail"]), func(active: bool): Game.set_automation("auto_sail", active))
 	_paragraph(content, tr("AUTO_SAIL_HELP"), Style.MUTED)
 
 
 func _permit(id: String) -> void:
 	var destination := Game.catalogue["islands"][id] as Dictionary
-	ui.confirm("MAP_PERMIT_TITLE", tr("MAP_PERMIT_BODY") % [tr(destination["name"]), int(destination["price"])], Game.unlock_island.bind(id))
+	ui.confirm("MAP_PERMIT_TITLE", tr("MAP_PERMIT_BODY") % [tr(destination["name"]), Game.chart_price(id)], Game.unlock_island.bind(id))
 
 
 func _sail(id: String) -> void:
@@ -176,6 +190,7 @@ func _sail(id: String) -> void:
 func _mail() -> void:
 	var active: Dictionary = Game.state["mail"]
 	var state: Dictionary = Game.state
+	_paragraph(content, tr("QUEST_MAIL_SPACE") % [Game.mail_used(), Game.mail_capacity()], Style.MUTED)
 	if not active.is_empty():
 		var request := Game.catalogue["mail"][active["id"]] as Dictionary
 		var place := Game.catalogue["islands"][request["island"]] as Dictionary
@@ -204,7 +219,10 @@ func _mail() -> void:
 			_subtitle(block, tr(request["title"]))
 			_paragraph(block, tr(request["description"]))
 			_paragraph(block, tr("MAIL_REWARD") % int(request["reward"]), Style.MUTED)
-			_button(block, tr("MAIL_ACCEPT"), _accept.bind(id), true)
+			var accept := _button(block, tr("MAIL_ACCEPT"), _accept.bind(id), true)
+			accept.disabled = Game.mail_used() >= Game.mail_capacity()
+			if accept.disabled:
+				_paragraph(block, tr("ERROR_MAIL_CAPACITY"), Style.MUTED)
 		if eligible == 0:
 			_paragraph(content, tr("MAIL_DONE_ALL" if state["delivered"].size() >= Game.catalogue["mail"].size() else "MAIL_NO_OPEN"))
 			if state["delivered"].size() < Game.catalogue["mail"].size():

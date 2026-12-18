@@ -2,6 +2,505 @@
   "starting_coins": 100,
   "explore_reward": 15,
   "forage_interval": 35,
+  "gift_interval": 120,
+  "residents": {
+    "bay": {
+      "mail": "first_post",
+      "gift": "shell",
+      "trust": 4,
+      "dialogue": {
+        "meet": "RESIDENT_BAY_MEET",
+        "daily": "RESIDENT_BAY_DAILY",
+        "weather": "RESIDENT_BAY_WEATHER",
+        "after_mail": "RESIDENT_BAY_AFTER_MAIL",
+        "trusted": "RESIDENT_BAY_TRUSTED",
+        "thanks": "RESIDENT_BAY_THANKS"
+      }
+    },
+    "mist": {
+      "mail": "fog_post",
+      "gift": "wood",
+      "trust": 4,
+      "dialogue": {
+        "meet": "RESIDENT_MIST_MEET",
+        "daily": "RESIDENT_MIST_DAILY",
+        "weather": "RESIDENT_MIST_WEATHER",
+        "after_mail": "RESIDENT_MIST_AFTER_MAIL",
+        "trusted": "RESIDENT_MIST_TRUSTED",
+        "thanks": "RESIDENT_MIST_THANKS"
+      }
+    },
+    "moon": {
+      "mail": "reef_post",
+      "gift": "glass",
+      "trust": 4,
+      "dialogue": {
+        "meet": "RESIDENT_MOON_MEET",
+        "daily": "RESIDENT_MOON_DAILY",
+        "weather": "RESIDENT_MOON_WEATHER",
+        "after_mail": "RESIDENT_MOON_AFTER_MAIL",
+        "trusted": "RESIDENT_MOON_TRUSTED",
+        "thanks": "RESIDENT_MOON_THANKS"
+      }
+    },
+    "maple": {
+      "mail": "maple_post",
+      "gift": "fabric",
+      "trust": 4,
+      "dialogue": {
+        "meet": "RESIDENT_MAPLE_MEET",
+        "daily": "RESIDENT_MAPLE_DAILY",
+        "weather": "RESIDENT_MAPLE_WEATHER",
+        "after_mail": "RESIDENT_MAPLE_AFTER_MAIL",
+        "trusted": "RESIDENT_MAPLE_TRUSTED",
+        "thanks": "RESIDENT_MAPLE_THANKS"
+      }
+    },
+    "frost": {
+      "mail": "winter_post",
+      "gift": "crystal",
+      "trust": 4,
+      "dialogue": {
+        "meet": "RESIDENT_FROST_MEET",
+        "daily": "RESIDENT_FROST_DAILY",
+        "weather": "RESIDENT_FROST_WEATHER",
+        "after_mail": "RESIDENT_FROST_AFTER_MAIL",
+        "trusted": "RESIDENT_FROST_TRUSTED",
+        "thanks": "RESIDENT_FROST_THANKS"
+      }
+    }
+  },
+  "quests": {
+    "shell_stitch": {
+      "giver": "bay",
+      "kind": "gather",
+      "target": "shell",
+      "quantity": 2,
+      "requires": "",
+      "coins": 34,
+      "trust": 2,
+      "decoration": "shell_cushion",
+      "title": "QUEST_SHELL_STITCH",
+      "description": "QUEST_SHELL_STITCH_DESC",
+      "ending": "QUEST_SHELL_STITCH_END"
+    },
+    "bay_tally": {
+      "giver": "bay",
+      "kind": "catch",
+      "target": "bay",
+      "quantity": 3,
+      "requires": "first_post",
+      "coins": 38,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_BAY_TALLY",
+      "description": "QUEST_BAY_TALLY_DESC",
+      "ending": "QUEST_BAY_TALLY_END"
+    },
+    "bell_repair": {
+      "giver": "mist",
+      "kind": "gather",
+      "target": "wood",
+      "quantity": 2,
+      "requires": "fog_post",
+      "coins": 52,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_BELL_REPAIR",
+      "description": "QUEST_BELL_REPAIR_DESC",
+      "ending": "QUEST_BELL_REPAIR_END"
+    },
+    "spare_clapper": {
+      "giver": "mist",
+      "kind": "parcel",
+      "target": "bay",
+      "quantity": 1,
+      "requires": "fog_post",
+      "coins": 49,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_SPARE_CLAPPER",
+      "description": "QUEST_SPARE_CLAPPER_DESC",
+      "ending": "QUEST_SPARE_CLAPPER_END"
+    },
+    "pool_notes": {
+      "giver": "moon",
+      "kind": "catch",
+      "target": "moon",
+      "quantity": 4,
+      "requires": "",
+      "coins": 61,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_POOL_NOTES",
+      "description": "QUEST_POOL_NOTES_DESC",
+      "ending": "QUEST_POOL_NOTES_END"
+    },
+    "opal_wrap": {
+      "giver": "moon",
+      "kind": "gather",
+      "target": "glass",
+      "quantity": 2,
+      "requires": "reef_post",
+      "coins": 74,
+      "trust": 2,
+      "decoration": "reef_light",
+      "title": "QUEST_OPAL_WRAP",
+      "description": "QUEST_OPAL_WRAP_DESC",
+      "ending": "QUEST_OPAL_WRAP_END"
+    },
+    "chart_binding": {
+      "giver": "maple",
+      "kind": "gather",
+      "target": "fabric",
+      "quantity": 2,
+      "requires": "",
+      "coins": 91,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_CHART_BINDING",
+      "description": "QUEST_CHART_BINDING_DESC",
+      "ending": "QUEST_CHART_BINDING_END"
+    },
+    "parcel_reed": {
+      "giver": "maple",
+      "kind": "parcel",
+      "target": "mist",
+      "quantity": 1,
+      "requires": "maple_post",
+      "coins": 86,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_PARCEL_REED",
+      "description": "QUEST_PARCEL_REED_DESC",
+      "ending": "QUEST_PARCEL_REED_END"
+    },
+    "winter_glass": {
+      "giver": "frost",
+      "kind": "gather",
+      "target": "crystal",
+      "quantity": 2,
+      "requires": "winter_post",
+      "coins": 118,
+      "trust": 2,
+      "decoration": "winter_sprig",
+      "title": "QUEST_WINTER_GLASS",
+      "description": "QUEST_WINTER_GLASS_DESC",
+      "ending": "QUEST_WINTER_GLASS_END"
+    },
+    "winter_count": {
+      "giver": "frost",
+      "kind": "catch",
+      "target": "frost",
+      "quantity": 4,
+      "requires": "",
+      "coins": 102,
+      "trust": 2,
+      "decoration": "",
+      "title": "QUEST_WINTER_COUNT",
+      "description": "QUEST_WINTER_COUNT_DESC",
+      "ending": "QUEST_WINTER_COUNT_END"
+    }
+  },
+  "boat": {
+    "columns": 5,
+    "rows": 2,
+    "decor": {
+      "salmon_hull": {
+        "name": "DECOR_SALMON_HULL",
+        "description": "DECOR_SALMON_HULL_DESC",
+        "art": "paint",
+        "slot": "paint",
+        "size": [
+          0,
+          0
+        ],
+        "price": 26,
+        "unlock": "",
+        "color": "c4776e"
+      },
+      "teal_hull": {
+        "name": "DECOR_TEAL_HULL",
+        "description": "DECOR_TEAL_HULL_DESC",
+        "art": "paint",
+        "slot": "paint",
+        "size": [
+          0,
+          0
+        ],
+        "price": 42,
+        "unlock": "",
+        "color": "497c71"
+      },
+      "pine_deck": {
+        "name": "DECOR_PINE_DECK",
+        "description": "DECOR_PINE_DECK_DESC",
+        "art": "floor",
+        "slot": "floor",
+        "size": [
+          0,
+          0
+        ],
+        "price": 35,
+        "unlock": "",
+        "color": "b8855b"
+      },
+      "blue_deck": {
+        "name": "DECOR_BLUE_DECK",
+        "description": "DECOR_BLUE_DECK_DESC",
+        "art": "floor",
+        "slot": "floor",
+        "size": [
+          0,
+          0
+        ],
+        "price": 63,
+        "unlock": "moon",
+        "color": "9ea8b5"
+      },
+      "sprig_flag": {
+        "name": "DECOR_SPRIG_FLAG",
+        "description": "DECOR_SPRIG_FLAG_DESC",
+        "art": "flag",
+        "slot": "flag",
+        "size": [
+          0,
+          0
+        ],
+        "price": 30,
+        "unlock": "",
+        "color": "8baf89"
+      },
+      "round_window": {
+        "name": "DECOR_ROUND_WINDOW",
+        "description": "DECOR_ROUND_WINDOW_DESC",
+        "art": "window",
+        "slot": "window",
+        "size": [
+          0,
+          0
+        ],
+        "price": 48,
+        "unlock": "mist",
+        "color": "91c9cd"
+      },
+      "harbor_bench": {
+        "name": "DECOR_HARBOR_BENCH",
+        "description": "DECOR_HARBOR_BENCH_DESC",
+        "art": "bench",
+        "slot": "",
+        "size": [
+          2,
+          1
+        ],
+        "price": 38,
+        "unlock": "",
+        "color": "caba93"
+      },
+      "dune_pot": {
+        "name": "DECOR_DUNE_POT",
+        "description": "DECOR_DUNE_POT_DESC",
+        "art": "plant",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": 22,
+        "unlock": "",
+        "color": "93b487"
+      },
+      "thread_bed": {
+        "name": "DECOR_THREAD_BED",
+        "description": "DECOR_THREAD_BED_DESC",
+        "art": "bed",
+        "slot": "",
+        "size": [
+          2,
+          1
+        ],
+        "price": 52,
+        "unlock": "",
+        "color": "ca8f9d"
+      },
+      "bell_lantern": {
+        "name": "DECOR_BELL_LANTERN",
+        "description": "DECOR_BELL_LANTERN_DESC",
+        "art": "lantern",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": 54,
+        "unlock": "mist",
+        "color": "edbf76"
+      },
+      "reed_crate": {
+        "name": "DECOR_REED_CRATE",
+        "description": "DECOR_REED_CRATE_DESC",
+        "art": "crate",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": 29,
+        "unlock": "",
+        "color": "ad8669"
+      },
+      "pumpkin_bundle": {
+        "name": "DECOR_PUMPKIN_BUNDLE",
+        "description": "DECOR_PUMPKIN_BUNDLE_DESC",
+        "art": "pumpkin",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": 73,
+        "unlock": "maple",
+        "color": "db9761"
+      },
+      "shell_cushion": {
+        "name": "DECOR_SHELL_CUSHION",
+        "description": "DECOR_SHELL_CUSHION_DESC",
+        "art": "bed",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": -1,
+        "unlock": "",
+        "color": "d6a77b"
+      },
+      "reef_light": {
+        "name": "DECOR_REEF_LIGHT",
+        "description": "DECOR_REEF_LIGHT_DESC",
+        "art": "lantern",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": -1,
+        "unlock": "",
+        "color": "9bcbd3"
+      },
+      "winter_sprig": {
+        "name": "DECOR_WINTER_SPRIG",
+        "description": "DECOR_WINTER_SPRIG_DESC",
+        "art": "plant",
+        "slot": "",
+        "size": [
+          1,
+          1
+        ],
+        "price": -1,
+        "unlock": "",
+        "color": "99bbb7"
+      }
+    },
+    "upgrades": {
+      "hull": {
+        "name": "UPGRADE_HULL",
+        "description": "UPGRADE_HULL_DESC",
+        "levels": [
+          {
+            "price": 75,
+            "rod": 0,
+            "value": 1
+          },
+          {
+            "price": 245,
+            "rod": 2,
+            "value": 2
+          }
+        ]
+      },
+      "sail": {
+        "name": "UPGRADE_SAIL",
+        "description": "UPGRADE_SAIL_DESC",
+        "levels": [
+          {
+            "price": 90,
+            "rod": 0,
+            "value": 15
+          },
+          {
+            "price": 255,
+            "rod": 2,
+            "value": 30
+          }
+        ]
+      },
+      "hold": {
+        "name": "UPGRADE_HOLD",
+        "description": "UPGRADE_HOLD_DESC",
+        "levels": [
+          {
+            "price": 66,
+            "rod": 0,
+            "value": 12
+          },
+          {
+            "price": 195,
+            "rod": 1,
+            "value": 24
+          }
+        ]
+      },
+      "satchel": {
+        "name": "UPGRADE_SATCHEL",
+        "description": "UPGRADE_SATCHEL_DESC",
+        "levels": [
+          {
+            "price": 55,
+            "rod": 0,
+            "value": 1
+          },
+          {
+            "price": 170,
+            "rod": 1,
+            "value": 2
+          }
+        ]
+      },
+      "rig": {
+        "name": "UPGRADE_RIG",
+        "description": "UPGRADE_RIG_DESC",
+        "levels": [
+          {
+            "price": 105,
+            "rod": 1,
+            "value": 15
+          },
+          {
+            "price": 305,
+            "rod": 2,
+            "value": 30
+          }
+        ]
+      },
+      "chart": {
+        "name": "UPGRADE_CHART",
+        "description": "UPGRADE_CHART_DESC",
+        "levels": [
+          {
+            "price": 75,
+            "rod": 0,
+            "value": 12
+          },
+          {
+            "price": 210,
+            "rod": 2,
+            "value": 25
+          }
+        ]
+      }
+    }
+  },
   "islands": {
     "bay": {
       "name": "ISLAND_BAY",

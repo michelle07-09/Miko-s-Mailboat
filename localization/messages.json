@@ -1,4 +1,664 @@
 {
+  "WORKSHOP": {
+    "en": "Workshop",
+    "id": "Bengkel"
+  },
+  "TIP_WORKSHOP": {
+    "en": "Decorate and upgrade your boat (U)",
+    "id": "Hias dan tingkatkan kapalmu (U)"
+  },
+  "WORKSHOP_LAYOUT": {
+    "en": "Deck layout",
+    "id": "Tata dek"
+  },
+  "WORKSHOP_DECOR_SHOP": {
+    "en": "Decor shop",
+    "id": "Toko hiasan"
+  },
+  "WORKSHOP_BOAT_UPGRADES": {
+    "en": "Boat upgrades",
+    "id": "Peningkatan kapal"
+  },
+  "WORKSHOP_LAYOUT_HELP": {
+    "en": "Select furniture, then choose an open square. Drag an item on the deck to move it.",
+    "id": "Pilih perabot, lalu pilih petak kosong. Seret barang di dek untuk memindahkannya."
+  },
+  "WORKSHOP_SELECTION": {
+    "en": "%s · %s° · Choose an open square to set it down.",
+    "id": "%s · %s° · Pilih petak kosong untuk meletakkannya."
+  },
+  "WORKSHOP_EMPTY": {
+    "en": "Your locker is empty. Shop for furniture or help a villager to earn a piece.",
+    "id": "Lokermu kosong. Beli perabot atau bantu warga untuk mendapat hadiah."
+  },
+  "WORKSHOP_ON_DECK": {
+    "en": "On deck",
+    "id": "Di dek"
+  },
+  "WORKSHOP_IN_LOCKER": {
+    "en": "In locker",
+    "id": "Di loker"
+  },
+  "WORKSHOP_ROTATE": {
+    "en": "Rotate",
+    "id": "Putar"
+  },
+  "WORKSHOP_STOW": {
+    "en": "Stow",
+    "id": "Simpan"
+  },
+  "WORKSHOP_EQUIP": {
+    "en": "Apply",
+    "id": "Pasang"
+  },
+  "WORKSHOP_OWNED": {
+    "en": "Already owned",
+    "id": "Sudah dimiliki"
+  },
+  "WORKSHOP_QUEST_GIFT": {
+    "en": "Villager quest reward",
+    "id": "Hadiah misi warga"
+  },
+  "WORKSHOP_REGION": {
+    "en": "Chart %s to stock this item.",
+    "id": "Buka peta %s agar barang ini tersedia."
+  },
+  "WORKSHOP_BUY": {
+    "en": "Buy · %s coins",
+    "id": "Beli · %s koin"
+  },
+  "WORKSHOP_LEVEL": {
+    "en": "Level %s of %s",
+    "id": "Tingkat %s dari %s"
+  },
+  "WORKSHOP_PURCHASE_TITLE": {
+    "en": "Buy this decoration?",
+    "id": "Beli hiasan ini?"
+  },
+  "WORKSHOP_PURCHASE_BODY": {
+    "en": "Buy %s for %s coins?",
+    "id": "Beli %s seharga %s koin?"
+  },
+  "WORKSHOP_UPGRADE_TITLE": {
+    "en": "Upgrade the boat?",
+    "id": "Tingkatkan kapal?"
+  },
+  "WORKSHOP_UPGRADE_BODY": {
+    "en": "Upgrade %s to level %s for %s coins?",
+    "id": "Tingkatkan %s ke tingkat %s seharga %s koin?"
+  },
+  "NOTICE_BOAT_UPGRADE": {
+    "en": "%s upgraded to level %s.",
+    "id": "%s naik ke tingkat %s."
+  },
+  "NOTICE_DECOR_PURCHASE": {
+    "en": "Added %s to your boat locker.",
+    "id": "%s ditambahkan ke loker kapalmu."
+  },
+  "ERROR_BOAT_UPGRADE": {
+    "en": "Choose the next available boat upgrade.",
+    "id": "Pilih peningkatan kapal berikutnya yang tersedia."
+  },
+  "ERROR_DECOR_PURCHASE": {
+    "en": "This decoration cannot be bought.",
+    "id": "Hiasan ini tidak dapat dibeli."
+  },
+  "ERROR_DECOR_PLACEMENT": {
+    "en": "That piece needs open deck squares.",
+    "id": "Barang itu memerlukan petak dek kosong."
+  },
+  "ERROR_DECOR_OWNERSHIP": {
+    "en": "Choose a decoration you own that fits this slot.",
+    "id": "Pilih hiasan milikmu yang cocok untuk tempat ini."
+  },
+  "VILLAGER": {
+    "en": "Villager",
+    "id": "Warga"
+  },
+  "TIP_VILLAGER": {
+    "en": "Visit the island resident (V)",
+    "id": "Kunjungi warga pulau (V)"
+  },
+  "VILLAGER_TRUST": {
+    "en": "Trust %s · Personal story at %s",
+    "id": "Kepercayaan %s · Kisah pribadi di %s"
+  },
+  "VILLAGER_INTRO": {
+    "en": "Say hello to get acquainted.",
+    "id": "Sapa untuk berkenalan."
+  },
+  "VILLAGER_TALK": {
+    "en": "Talk",
+    "id": "Bicara"
+  },
+  "VILLAGER_GIFT": {
+    "en": "Give %s",
+    "id": "Beri %s"
+  },
+  "VILLAGER_GIFT_COOLDOWN": {
+    "en": "You shared a gift recently.",
+    "id": "Kau baru saja memberikan hadiah."
+  },
+  "ERROR_VILLAGER_SHORE": {
+    "en": "Go ashore to meet the resident.",
+    "id": "Turun ke darat untuk menemui warga."
+  },
+  "ERROR_VILLAGER_GIFT": {
+    "en": "Say hello first or come back later with a gift.",
+    "id": "Sapa dulu atau kembali nanti dengan hadiah."
+  },
+  "QUESTS": {
+    "en": "Quests",
+    "id": "Misi"
+  },
+  "TIP_QUESTS": {
+    "en": "Read your villager quest log (Q)",
+    "id": "Baca jurnal misi warga (Q)"
+  },
+  "QUEST_VIEW_LOG": {
+    "en": "Open quest log",
+    "id": "Buka jurnal misi"
+  },
+  "QUEST_NO_LOCAL": {
+    "en": "There are no new requests on this visit.",
+    "id": "Belum ada permintaan baru dalam kunjungan ini."
+  },
+  "QUEST_LOG_EMPTY": {
+    "en": "Meet the residents on shore to hear their requests.",
+    "id": "Temui warga di pantai untuk mendengar permintaan mereka."
+  },
+  "QUEST_GROUP_ACTIVE": {
+    "en": "In progress",
+    "id": "Sedang berlangsung"
+  },
+  "QUEST_GROUP_AVAILABLE": {
+    "en": "Available",
+    "id": "Tersedia"
+  },
+  "QUEST_GROUP_DONE": {
+    "en": "Completed",
+    "id": "Selesai"
+  },
+  "QUEST_MAIL_SPACE": {
+    "en": "Mail locker · %s / %s",
+    "id": "Loker pos · %s / %s"
+  },
+  "QUEST_GATHER": {
+    "en": "Bring %s × %s.",
+    "id": "Bawa %s × %s."
+  },
+  "QUEST_CATCH": {
+    "en": "Record %s new catches at %s.",
+    "id": "Catat %s tangkapan baru di %s."
+  },
+  "QUEST_PARCEL": {
+    "en": "Deliver the parcel to %s at %s.",
+    "id": "Antarkan paket kepada %s di %s."
+  },
+  "QUEST_REWARD": {
+    "en": "%s coins · %s trust",
+    "id": "%s koin · %s kepercayaan"
+  },
+  "QUEST_RETURN": {
+    "en": "Visit the resident on %s to accept.",
+    "id": "Kunjungi warga di %s untuk menerima misi."
+  },
+  "QUEST_PROGRESS": {
+    "en": "%s / %s · Report to %s",
+    "id": "%s / %s · Lapor ke %s"
+  },
+  "QUEST_ACCEPT": {
+    "en": "Accept request",
+    "id": "Terima permintaan"
+  },
+  "QUEST_TURN_IN": {
+    "en": "Finish request",
+    "id": "Selesaikan permintaan"
+  },
+  "QUEST_ABANDON": {
+    "en": "Drop request",
+    "id": "Batalkan misi"
+  },
+  "QUEST_ABANDON_TITLE": {
+    "en": "Drop this request?",
+    "id": "Batalkan misi ini?"
+  },
+  "QUEST_ABANDON_BODY": {
+    "en": "Drop “%s”? A new attempt starts with fresh progress.",
+    "id": "Batalkan “%s”? Percobaan berikutnya dimulai dari awal."
+  },
+  "ERROR_QUEST_OFFER": {
+    "en": "Visit the resident and unlock the request first.",
+    "id": "Temui warga dan buka permintaannya terlebih dahulu."
+  },
+  "ERROR_QUEST_ROUTE": {
+    "en": "Chart the destination island before taking this parcel.",
+    "id": "Buka peta pulau tujuan sebelum membawa paket ini."
+  },
+  "ERROR_QUEST_TURN_IN": {
+    "en": "Finish the objective and visit the resident on the destination island.",
+    "id": "Selesaikan tujuan dan temui warga di pulau tujuan."
+  },
+  "ERROR_MAIL_CAPACITY": {
+    "en": "The mail locker is full. Deliver something first or upgrade it.",
+    "id": "Loker pos penuh. Antar sesuatu dahulu atau tingkatkan lokernya."
+  },
+  "NOTICE_QUEST_ACCEPT": {
+    "en": "Accepted “%s”.",
+    "id": "Misi “%s” diterima."
+  },
+  "NOTICE_QUEST_DONE": {
+    "en": "Finished “%s” · %s coins.",
+    "id": "Misi “%s” selesai · %s koin."
+  },
+  "DECOR_SALMON_HULL": {
+    "en": "Rosewater paint",
+    "id": "Cat merah mawar"
+  },
+  "DECOR_SALMON_HULL_DESC": {
+    "en": "A warm pink stripe for the hull.",
+    "id": "Garis merah muda hangat untuk lambung."
+  },
+  "DECOR_TEAL_HULL": {
+    "en": "Kelp-green paint",
+    "id": "Cat hijau rumput laut"
+  },
+  "DECOR_TEAL_HULL_DESC": {
+    "en": "A deep green that matches the shallows after rain.",
+    "id": "Hijau tua seperti perairan dangkal setelah hujan."
+  },
+  "DECOR_PINE_DECK": {
+    "en": "Honey pine deck",
+    "id": "Dek pinus madu"
+  },
+  "DECOR_PINE_DECK_DESC": {
+    "en": "Warm pine planks with a hand-oiled finish.",
+    "id": "Papan pinus hangat dengan lapisan minyak."
+  },
+  "DECOR_BLUE_DECK": {
+    "en": "Bluewashed flooring",
+    "id": "Lantai biru pucat"
+  },
+  "DECOR_BLUE_DECK_DESC": {
+    "en": "Salt-washed boards from Moon Reef’s quay.",
+    "id": "Papan berlapis warna asin dari dermaga Karang Bulan."
+  },
+  "DECOR_SPRIG_FLAG": {
+    "en": "Sprig pennant",
+    "id": "Panji ranting"
+  },
+  "DECOR_SPRIG_FLAG_DESC": {
+    "en": "A green pennant sewn by the harbor post.",
+    "id": "Panji hijau jahitan kantor pos pelabuhan."
+  },
+  "DECOR_ROUND_WINDOW": {
+    "en": "Brass portholes",
+    "id": "Jendela bundar kuningan"
+  },
+  "DECOR_ROUND_WINDOW_DESC": {
+    "en": "Two brass-rimmed windows for the hull.",
+    "id": "Dua jendela berbingkai kuningan untuk lambung."
+  },
+  "DECOR_HARBOR_BENCH": {
+    "en": "Quayside bench",
+    "id": "Bangku dermaga"
+  },
+  "DECOR_HARBOR_BENCH_DESC": {
+    "en": "Just wide enough for a cat and a stack of letters.",
+    "id": "Cukup lebar untuk seekor kucing dan setumpuk surat."
+  },
+  "DECOR_DUNE_POT": {
+    "en": "Dune grass pot",
+    "id": "Pot rumput gumuk"
+  },
+  "DECOR_DUNE_POT_DESC": {
+    "en": "A pot of hardy grass that sways in the salt air.",
+    "id": "Pot rumput tangguh yang bergoyang tertiup angin laut."
+  },
+  "DECOR_THREAD_BED": {
+    "en": "Patchwork cat bed",
+    "id": "Kasur kucing kain perca"
+  },
+  "DECOR_THREAD_BED_DESC": {
+    "en": "A padded nest stitched from harbor scraps.",
+    "id": "Sarang empuk dari sisa kain pelabuhan."
+  },
+  "DECOR_BELL_LANTERN": {
+    "en": "Fog bell lantern",
+    "id": "Lentera lonceng kabut"
+  },
+  "DECOR_BELL_LANTERN_DESC": {
+    "en": "A deck lantern with a little bell under its handle.",
+    "id": "Lentera dek dengan lonceng kecil di bawah pegangannya."
+  },
+  "DECOR_REED_CRATE": {
+    "en": "Reed mail crate",
+    "id": "Peti pos gelagah"
+  },
+  "DECOR_REED_CRATE_DESC": {
+    "en": "A woven crate for the captain’s corner.",
+    "id": "Peti anyaman untuk sudut kapten."
+  },
+  "DECOR_PUMPKIN_BUNDLE": {
+    "en": "Autumn pumpkin",
+    "id": "Labu musim gugur"
+  },
+  "DECOR_PUMPKIN_BUNDLE_DESC": {
+    "en": "A small autumn decoration from Clover’s porch.",
+    "id": "Hiasan musim gugur kecil dari beranda Clover."
+  },
+  "DECOR_SHELL_CUSHION": {
+    "en": "Shell-stitched cushion",
+    "id": "Bantal jahit kerang"
+  },
+  "DECOR_SHELL_CUSHION_DESC": {
+    "en": "A cushion Pip stitched for the visiting captain.",
+    "id": "Bantal jahitan Pip untuk kapten yang berkunjung."
+  },
+  "DECOR_REEF_LIGHT": {
+    "en": "Opal tide lamp",
+    "id": "Lampu pasang opal"
+  },
+  "DECOR_REEF_LIGHT_DESC": {
+    "en": "Neri’s tide-pool lamp glows like the reef at night.",
+    "id": "Lampu kolam pasang Neri berkilau seperti karang di malam hari."
+  },
+  "DECOR_WINTER_SPRIG": {
+    "en": "Winter juniper",
+    "id": "Juniper musim dingin"
+  },
+  "DECOR_WINTER_SPRIG_DESC": {
+    "en": "An evergreen sprig dusted in salt-white frost.",
+    "id": "Ranting hijau abadi diselimuti embun beku seputih garam."
+  },
+  "UPGRADE_HULL": {
+    "en": "Hull",
+    "id": "Lambung"
+  },
+  "UPGRADE_HULL_DESC": {
+    "en": "Lengthen the deck and open two more furniture squares per level.",
+    "id": "Panjangkan dek dan buka dua petak perabot tambahan tiap tingkat."
+  },
+  "UPGRADE_SAIL": {
+    "en": "Sail",
+    "id": "Layar"
+  },
+  "UPGRADE_SAIL_DESC": {
+    "en": "Reduce the sailing time for voyages you start after upgrading.",
+    "id": "Persingkat waktu pelayaran yang dimulai setelah peningkatan."
+  },
+  "UPGRADE_HOLD": {
+    "en": "Cargo hold",
+    "id": "Palka kargo"
+  },
+  "UPGRADE_HOLD_DESC": {
+    "en": "Add creel slots for fish and gathered supplies.",
+    "id": "Tambah ruang untuk ikan dan persediaan yang dikumpulkan."
+  },
+  "UPGRADE_SATCHEL": {
+    "en": "Mail locker",
+    "id": "Loker pos"
+  },
+  "UPGRADE_SATCHEL_DESC": {
+    "en": "Carry an additional letter or villager parcel per level.",
+    "id": "Bawa satu surat atau paket warga tambahan tiap tingkat."
+  },
+  "UPGRADE_RIG": {
+    "en": "Fishing rig",
+    "id": "Perangkat pancing"
+  },
+  "UPGRADE_RIG_DESC": {
+    "en": "Reduce the time between automatic catches, including while away.",
+    "id": "Persingkat jeda tangkapan otomatis, termasuk saat pergi."
+  },
+  "UPGRADE_CHART": {
+    "en": "Chart table",
+    "id": "Meja peta"
+  },
+  "UPGRADE_CHART_DESC": {
+    "en": "Get better prices on island charts you have yet to buy.",
+    "id": "Dapatkan harga lebih baik untuk peta pulau yang belum dibeli."
+  },
+  "RESIDENT_BAY_MEET": {
+    "en": "I’m Pip. If you’re looking for the post office, follow the shells to the blue door.",
+    "id": "Aku Pip. Kalau kau mencari kantor pos, ikuti kerang sampai ke pintu biru."
+  },
+  "RESIDENT_BAY_DAILY": {
+    "en": "The tide washed more fan shells into the dunes this morning.",
+    "id": "Pasang membawa lebih banyak kerang kipas ke bukit pasir pagi ini."
+  },
+  "RESIDENT_BAY_WEATHER": {
+    "en": "Mind the wet boards. The gulls make it look much easier than it is.",
+    "id": "Hati-hati dengan papan licin. Burung camar membuatnya tampak mudah."
+  },
+  "RESIDENT_BAY_AFTER_MAIL": {
+    "en": "The paw print on that chart looked familiar. I’ll ask Juniper what the fog bell keeper remembers.",
+    "id": "Jejak kaki di peta itu terasa akrab. Aku akan bertanya apa yang diingat Juniper, penjaga lonceng kabut."
+  },
+  "RESIDENT_BAY_TRUSTED": {
+    "en": "The old captain used to sit here and read aloud to whoever happened by. I think you inherited that habit.",
+    "id": "Kapten lama biasa duduk di sini dan membacakan surat kepada siapa pun yang lewat. Kurasa kau mewarisi kebiasaan itu."
+  },
+  "RESIDENT_BAY_THANKS": {
+    "en": "This one will fit perfectly along the windowsill. Thank you.",
+    "id": "Yang ini pas sekali di ambang jendela. Terima kasih."
+  },
+  "RESIDENT_MIST_MEET": {
+    "en": "I’m Juniper. Ring the bell twice if the fog rolls in. One ring means the kettle’s ready.",
+    "id": "Aku Juniper. Bunyikan lonceng dua kali jika kabut turun. Satu kali artinya air teh sudah mendidih."
+  },
+  "RESIDENT_MIST_DAILY": {
+    "en": "Cedar dries best under the eaves. Leave a little room between the pieces.",
+    "id": "Kayu aras paling baik dikeringkan di bawah teritis. Sisakan sedikit jarak di tiap potongan."
+  },
+  "RESIDENT_MIST_WEATHER": {
+    "en": "Keep the mooring line within reach. The fog has been thick enough to hide the pier.",
+    "id": "Pegang tali tambat dekat-dekat. Kabutnya cukup tebal untuk menyembunyikan dermaga."
+  },
+  "RESIDENT_MIST_AFTER_MAIL": {
+    "en": "Grab the lens when you leave. Neri will know where to point it at the reef.",
+    "id": "Ambil lensa saat berangkat. Neri tahu ke mana harus mengarahkannya di karang."
+  },
+  "RESIDENT_MIST_TRUSTED": {
+    "en": "The captain always rang twice, even on clear days. It was our way of saying we’d come back.",
+    "id": "Kapten selalu membunyikan lonceng dua kali, bahkan saat cerah. Begitulah cara kami bilang akan kembali."
+  },
+  "RESIDENT_MIST_THANKS": {
+    "en": "Good, dry cedar. There’s still a little resin in it.",
+    "id": "Kayu aras yang bagus dan kering. Masih ada sedikit getahnya."
+  },
+  "RESIDENT_MOON_MEET": {
+    "en": "I’m Neri. Sit on this side of the pool and you can see the snails by their silver trails.",
+    "id": "Aku Neri. Duduklah di sisi kolam ini dan kau bisa melihat siput dari jejak peraknya."
+  },
+  "RESIDENT_MOON_DAILY": {
+    "en": "The reef looks empty at noon. Come back when the sky loses its color.",
+    "id": "Karang tampak kosong di tengah hari. Kembalilah saat warna langit memudar."
+  },
+  "RESIDENT_MOON_WEATHER": {
+    "en": "On gray days, the purple coral is easier to see under the ripples.",
+    "id": "Saat mendung, karang ungu lebih mudah terlihat di balik riak."
+  },
+  "RESIDENT_MOON_AFTER_MAIL": {
+    "en": "That is your name in the reef. Clover might recognize the shape of the letters.",
+    "id": "Itu namamu di karang. Clover mungkin mengenali bentuk hurufnya."
+  },
+  "RESIDENT_MOON_TRUSTED": {
+    "en": "We used to leave these tide lamps along the rocks so anyone out late could find their way home.",
+    "id": "Dulu kami menaruh lampu pasang di bebatuan agar siapa pun yang pulang larut bisa menemukan jalan."
+  },
+  "RESIDENT_MOON_THANKS": {
+    "en": "Hold it to the light. There’s a bright ring hiding inside.",
+    "id": "Arahkan ke cahaya. Ada lingkaran terang yang tersembunyi di dalamnya."
+  },
+  "RESIDENT_MAPLE_MEET": {
+    "en": "I’m Clover. Dry your paws before you open the ledger. A few of those pages are older than the harbor.",
+    "id": "Aku Clover. Keringkan kakimu sebelum membuka buku catatan. Beberapa halamannya lebih tua dari pelabuhan."
+  },
+  "RESIDENT_MAPLE_DAILY": {
+    "en": "The leaves keep falling into our gutters. I’ve started saving the red ones as bookmarks.",
+    "id": "Daun terus jatuh ke talang. Aku mulai menyimpan yang merah sebagai pembatas buku."
+  },
+  "RESIDENT_MAPLE_WEATHER": {
+    "en": "If the rain reaches the index, we’ll be looking for ‘A’ under ‘Z’ for a month.",
+    "id": "Kalau hujan membasahi indeks, kita akan mencari ‘A’ di bawah ‘Z’ selama sebulan."
+  },
+  "RESIDENT_MAPLE_AFTER_MAIL": {
+    "en": "I left the drawing on the counter. Compare the lantern mark with the shape of your bow.",
+    "id": "Gambarnya kutinggal di meja. Bandingkan tanda lentera dengan bentuk haluan kapalmu."
+  },
+  "RESIDENT_MAPLE_TRUSTED": {
+    "en": "Your boat’s old log leaves a blank beside ‘captain.’ You could fill it in yourself.",
+    "id": "Buku lama kapalmu menyisakan tempat kosong di sebelah kata ‘kapten’. Kau bisa mengisinya sendiri."
+  },
+  "RESIDENT_MAPLE_THANKS": {
+    "en": "This sailcloth will hold a spine together through another winter.",
+    "id": "Kain layar ini akan membuat punggung buku bertahan satu musim dingin lagi."
+  },
+  "RESIDENT_FROST_MEET": {
+    "en": "I’m Tern. Leave your wet boots by the stove. The cave stays cold enough to keep a lantern burning all year.",
+    "id": "Aku Tern. Tinggalkan sepatu basahmu di dekat tungku. Gua ini cukup dingin untuk menjaga lentera menyala sepanjang tahun."
+  },
+  "RESIDENT_FROST_DAILY": {
+    "en": "I brushed snow off the mooring posts. The small one is yours for as long as you’re here.",
+    "id": "Aku sudah membersihkan salju dari tiang tambat. Yang kecil untukmu selama kau di sini."
+  },
+  "RESIDENT_FROST_WEATHER": {
+    "en": "A gust can take the cave light for a moment. Wait a breath and it will come back.",
+    "id": "Hembusan angin bisa meredupkan cahaya gua sejenak. Tunggu sebentar dan cahayanya akan kembali."
+  },
+  "RESIDENT_FROST_AFTER_MAIL": {
+    "en": "I kept that letter warm for a long time. I’m glad the captain finally came for it.",
+    "id": "Aku menjaga surat itu tetap hangat selama bertahun-tahun. Aku senang kapten akhirnya datang mengambilnya."
+  },
+  "RESIDENT_FROST_TRUSTED": {
+    "en": "When you light a lamp on the boat, I look for it from the cave. We’ll keep a light for one another.",
+    "id": "Saat kau menyalakan lampu di kapal, aku mencarinya dari gua. Kita akan menjaga cahaya untuk satu sama lain."
+  },
+  "RESIDENT_FROST_THANKS": {
+    "en": "You found a piece with all its points intact. I’ll set it beside the lantern.",
+    "id": "Kau menemukan kristal dengan semua ujungnya utuh. Akan kutaruh di samping lentera."
+  },
+  "QUEST_SHELL_STITCH": {
+    "en": "A stitch for the windowsill",
+    "id": "Jahitan untuk ambang jendela"
+  },
+  "QUEST_SHELL_STITCH_DESC": {
+    "en": "Pip needs a pair of fan shells to trace the pattern for a cushion.",
+    "id": "Pip perlu sepasang kerang kipas untuk menjiplak pola bantal."
+  },
+  "QUEST_SHELL_STITCH_END": {
+    "en": "Pip stitches a line of little shells around the edge and gives you the cushion.",
+    "id": "Pip menjahit deretan kerang kecil di tepinya dan memberikan bantal itu kepadamu."
+  },
+  "QUEST_BAY_TALLY": {
+    "en": "The morning tally",
+    "id": "Hitungan pagi"
+  },
+  "QUEST_BAY_TALLY_DESC": {
+    "en": "Pip wants three fresh observations for the harbor’s fish ledger.",
+    "id": "Pip ingin tiga pengamatan baru untuk buku ikan pelabuhan."
+  },
+  "QUEST_BAY_TALLY_END": {
+    "en": "Pip fills in the last three lines. Tomorrow’s tide has a page of its own.",
+    "id": "Pip mengisi tiga baris terakhir. Pasang besok mendapat halamannya sendiri."
+  },
+  "QUEST_BELL_REPAIR": {
+    "en": "The bell’s new handle",
+    "id": "Pegangan baru lonceng"
+  },
+  "QUEST_BELL_REPAIR_DESC": {
+    "en": "Juniper needs dry cedar to mend the fog bell’s handle.",
+    "id": "Juniper memerlukan kayu aras kering untuk memperbaiki pegangan lonceng kabut."
+  },
+  "QUEST_BELL_REPAIR_END": {
+    "en": "The repaired handle rings clear. Juniper listens until the last note disappears.",
+    "id": "Lonceng yang diperbaiki berdentang jernih. Juniper mendengarkan hingga nada terakhir hilang."
+  },
+  "QUEST_SPARE_CLAPPER": {
+    "en": "The spare clapper",
+    "id": "Pemukul lonceng cadangan"
+  },
+  "QUEST_SPARE_CLAPPER_DESC": {
+    "en": "Juniper has wrapped the old bell clapper for Pip. Take it back to Seashell Bay.",
+    "id": "Juniper membungkus pemukul lonceng lama untuk Pip. Bawalah kembali ke Teluk Kerang."
+  },
+  "QUEST_SPARE_CLAPPER_END": {
+    "en": "Pip hangs the little bell by the blue door. It will ring every time a letter comes in.",
+    "id": "Pip menggantung lonceng kecil di pintu biru. Lonceng akan berdentang setiap kali surat datang."
+  },
+  "QUEST_POOL_NOTES": {
+    "en": "Notes from the tide pool",
+    "id": "Catatan kolam pasang"
+  },
+  "QUEST_POOL_NOTES_DESC": {
+    "en": "Neri wants four fresh fish records to compare with last season’s survey.",
+    "id": "Neri ingin empat catatan ikan baru untuk dibandingkan dengan survei musim lalu."
+  },
+  "QUEST_POOL_NOTES_END": {
+    "en": "Neri slips the survey into a dry tube beside the lens.",
+    "id": "Neri memasukkan survei ke tabung kering di samping lensa."
+  },
+  "QUEST_OPAL_WRAP": {
+    "en": "Glass for a tide lamp",
+    "id": "Kaca untuk lampu pasang"
+  },
+  "QUEST_OPAL_WRAP_DESC": {
+    "en": "Look for two pieces of violet-edged glass along the reef for Neri’s lamp.",
+    "id": "Carilah dua pecahan kaca bertepi ungu di sekitar karang untuk lampu Neri."
+  },
+  "QUEST_OPAL_WRAP_END": {
+    "en": "Neri sets the glass in a frame and lights your lamp from the one by the pool.",
+    "id": "Neri memasang kaca ke bingkai dan menyalakan lampumu dari lampu di tepi kolam."
+  },
+  "QUEST_CHART_BINDING": {
+    "en": "A binding for the ledger",
+    "id": "Jilid untuk buku catatan"
+  },
+  "QUEST_CHART_BINDING_DESC": {
+    "en": "Clover needs sailcloth to keep the oldest harbor ledger from falling apart.",
+    "id": "Clover perlu kain layar agar buku catatan pelabuhan tertua tidak rusak."
+  },
+  "QUEST_CHART_BINDING_END": {
+    "en": "The ledger opens flat again. Clover leaves the first page ready for your next visit.",
+    "id": "Buku catatan bisa dibuka rata lagi. Clover menyiapkan halaman pertama untuk kunjungan berikutnya."
+  },
+  "QUEST_PARCEL_REED": {
+    "en": "The lantern’s winding key",
+    "id": "Kunci putar lentera"
+  },
+  "QUEST_PARCEL_REED_DESC": {
+    "en": "Take the wrapped winding key from Clover’s archive back to Juniper.",
+    "id": "Bawa kunci putar yang dibungkus dari arsip Clover kembali ke Juniper."
+  },
+  "QUEST_PARCEL_REED_END": {
+    "en": "Juniper winds the old quay lantern and sets it out for the next foggy crossing.",
+    "id": "Juniper memutar lentera dermaga lama dan menaruhnya untuk pelayaran berkabut berikutnya."
+  },
+  "QUEST_WINTER_GLASS": {
+    "en": "Two stars for the cave",
+    "id": "Dua bintang untuk gua"
+  },
+  "QUEST_WINTER_GLASS_DESC": {
+    "en": "Tern wants two iceflower crystals to mark both sides of the cave entrance.",
+    "id": "Tern ingin dua kristal bunga es untuk menandai kedua sisi mulut gua."
+  },
+  "QUEST_WINTER_GLASS_END": {
+    "en": "The crystals catch the light on both sides. Tern gives you a sprig from the winter garden.",
+    "id": "Kristal menangkap cahaya di kedua sisi. Tern memberimu setangkai tanaman dari kebun musim dingin."
+  },
+  "QUEST_WINTER_COUNT": {
+    "en": "Under the ice shelf",
+    "id": "Di bawah lapisan es"
+  },
+  "QUEST_WINTER_COUNT_DESC": {
+    "en": "Bring Tern four fresh fishing observations for the winter record book.",
+    "id": "Bawakan empat pengamatan memancing baru kepada Tern untuk buku musim dingin."
+  },
+  "QUEST_WINTER_COUNT_END": {
+    "en": "Tern reads each note aloud while the cave light warms the page.",
+    "id": "Tern membacakan setiap catatan dengan suara nyaring sambil cahaya gua menghangatkan halaman."
+  },
   "ISLAND_BAY": {
     "en": "Seashell Bay",
     "id": "Teluk Kerang"

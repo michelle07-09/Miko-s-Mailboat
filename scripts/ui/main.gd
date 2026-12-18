@@ -6,7 +6,7 @@ const Style = preload("res://scripts/ui/theme.gd")
 const Journal = preload("res://scripts/ui/journal.gd")
 const FULL_SIZE := Vector2i(1280, 720)
 const COMPACT_SIZE := Vector2i(560, 200)
-const SECTIONS: Dictionary = {"inventory": "bag", "fishing": "fish", "map": "map", "mail": "mail", "shop": "shop", "book": "book"}
+const SECTIONS: Dictionary = {"inventory": "bag", "fishing": "fish", "map": "map", "mail": "mail", "quests": "compass", "shop": "shop", "workshop": "cabin", "book": "book"}
 
 var artwork: Scenery
 var backdrop: Scenery
@@ -20,9 +20,11 @@ var toast_text: Label
 var coins: Label
 var friendship: Label
 var weather_clock: Label
+var brand: Label
 var place_title: Label
 var place_line: Label
 var hero_action: Button
+var villager_action: Button
 var board_title: Label
 var board_detail: Label
 var board_action: Button
@@ -161,6 +163,15 @@ func _input(event: InputEvent) -> void:
 		KEY_J:
 			if not companion:
 				_select("mail")
+		KEY_Q:
+			if not companion:
+				_select("quests")
+		KEY_U:
+			if not companion:
+				_select("workshop")
+		KEY_V:
+			if not companion:
+				_select("villager")
 		_:
 			return
 	get_viewport().set_input_as_handled()
@@ -194,12 +205,16 @@ func _build_full() -> void:
 	var splash := Control.new()
 	full.add_child(splash)
 	splash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label(splash, Rect2(54, 133, 325, 25), "GAME_TITLE", 19, false, Style.TEAL)
+	brand = _label(splash, Rect2(54, 133, 325, 25), "GAME_TITLE", 19, false, Style.TEAL)
 	place_title = _label(splash, Rect2(51, 162, 690, 116), "", 56, true)
 	place_title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	place_line = _label(splash, Rect2(55, 240, 526, 36), "TAGLINE", 18, false, Style.MUTED)
 	hero_action = action(splash, Rect2(54, 291, 200, 47), "", _explore)
 	glyph(hero_action, "compass", Rect2(12, 11, 25, 25))
+	villager_action = action(splash, Rect2(267, 291, 182, 47), "VILLAGER", func(): _select("villager"))
+	villager_action.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	glyph(villager_action, "paw", Rect2(11, 11, 24, 24))
+	_tip(villager_action, "TIP_VILLAGER")
 
 	var board := _panel(full, Rect2(1002, 502, 247, 112), Style.PAPER, true)
 	glyph(board, "mail", Rect2(13, 13, 27, 27))
@@ -209,22 +224,22 @@ func _build_full() -> void:
 	board_action = action(board, Rect2(13, 69, 221, 31), "OPEN_MAIL", func(): _open("mail"))
 	board_action.add_theme_font_size_override("font_size", 14)
 
-	var dock := _panel(full, Rect2(314, 634, 652, 64), Style.PAPER, true)
+	var dock := _panel(full, Rect2(267, 634, 746, 64), Style.PAPER, true)
 	var index := 0
 	for key: String in SECTIONS:
-		var x := 10 + index * 106
-		var button := action(dock, Rect2(x, 9, 102, 47), "", _select.bind(key))
+		var x := 9 + index * 91
+		var button := action(dock, Rect2(x, 9, 88, 47), "", _select.bind(key))
 		button.toggle_mode = true
 		button.add_theme_stylebox_override("normal", Style.paper(Color.TRANSPARENT, Color.TRANSPARENT, 11))
 		button.add_theme_stylebox_override("pressed", Style.paper(Color("#d5e6d9"), Color("#a1b8a9"), 11, 1))
-		glyph(button, SECTIONS[key], Rect2(38, 3, 24, 24))
-		var caption := _label(button, Rect2(0, 24, 102, 20), key.to_upper(), 14)
+		glyph(button, SECTIONS[key], Rect2(32, 3, 24, 24))
+		var caption := _label(button, Rect2(0, 24, 88, 20), key.to_upper(), 14)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_tip(button, "TIP_" + key.to_upper())
 		nav_buttons[key] = button
 		index += 1
 
-	var hint := _label(full, Rect2(34, 650, 263, 33), "STEER_HINT", 14, false, Style.CREAM)
+	var hint := _label(full, Rect2(34, 650, 228, 33), "STEER_HINT", 14, false, Style.CREAM)
 	hint.add_theme_color_override("font_shadow_color", Color("#315763"))
 	hint.add_theme_constant_override("shadow_offset_y", 2)
 
@@ -311,6 +326,10 @@ func _refresh() -> void:
 	coins.text = str(state["coins"])
 	friendship.text = tr("FRIENDSHIP_STAT") % [1 + int(float(state["friendship"]) / 10), state["friendship"]]
 	var hour := Game.day_hour(Game.timestamp())
+	var night := hour < 5.0 or hour >= 19.0
+	brand.add_theme_color_override("font_color", Color("#f7e4bd") if night else Style.TEAL)
+	place_title.add_theme_color_override("font_color", Style.CREAM if night else Style.INK)
+	place_line.add_theme_color_override("font_color", Color("#f5ebdb") if night else Style.MUTED)
 	var hour_label := "%02d:%02d" % [int(hour), int(fmod(hour * 60.0, 60.0))]
 	weather_clock.text = "%s
 %s" % [hour_label, tr("WEATHER_" + Game.weather(Game.timestamp()).to_upper())]
@@ -320,6 +339,7 @@ func _refresh() -> void:
 	place_title.text = tr("AT_SEA") if sailing else tr(current["name"])
 	place_line.text = tr("VOYAGE_ETA") % [tr(Game.catalogue["islands"][voyage["target"]]["name"]), int(voyage["remaining"])] if sailing else tr("TAGLINE")
 	hero_action.disabled = sailing
+	villager_action.visible = Game.at_villager(state["island"])
 	hero_action.text = "     " + tr("EXPLORE_AGAIN" if state["island"] in state["visited"] else "GO_ASHORE")
 	var active: Dictionary = state["mail"]
 	if not active.is_empty():
